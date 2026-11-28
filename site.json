@@ -27,6 +27,11 @@
       "file": "quizzes/quiz3-numericals.md"
     },
     {
+      "id": "quiz3-quick-mocks",
+      "title": "★ Quick mocks (gist answers)",
+      "file": "quizzes/quiz3-quick-mocks.md"
+    },
+    {
       "id": "m3-answers-1",
       "title": "★ Back questions Q1–36",
       "file": "practice/m3-answers-1.md"

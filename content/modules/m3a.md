@@ -44,7 +44,9 @@ EDA is a **cycle**, not a straight line: a question → a visualization and nume
 **Why it pays off:** it catches problems before they are carried into modelling — heavy missingness, extreme outliers, strong skew, duplicates, wrong values, unexpected relationships. But EDA is a **foundation for**, not a **replacement of**, formal inference: a pattern found in exploration may be due to chance, selection or quirks of this dataset.
 
 :::example Sleep and exam scores (Example 65)
-EDA shows students sleeping 7–8 hours score higher than those sleeping under 5. That is a **hypothesis**, not a causal finding: longer sleepers may also be less stressed, study better or have steadier schedules. A later confirmatory analysis (e.g. regression controlling for study time and stress) would test it properly.
+**Question.** EDA shows that students who sleep 7–8 hours score higher than those who sleep under 5. Can we conclude that more sleep raises scores? What would be needed?
+
+**Solution.** EDA shows students sleeping 7–8 hours score higher than those sleeping under 5. That is a **hypothesis**, not a causal finding: longer sleepers may also be less stressed, study better or have steadier schedules. A later confirmatory analysis (e.g. regression controlling for study time and stress) would test it properly.
 :::
 
 :::remember
@@ -69,7 +71,9 @@ $$
 the final $p$-value or confidence interval no longer means what it would if the hypothesis had been fixed in advance — the result looks stronger than it is, because the data were used both to *find* the result and to *prove* it.
 
 :::example Six lifestyle variables (Example 66)
-A researcher explores sleep, exercise, screen time, breakfast, caffeine and study time for 500 students, notices sleep looks related to scores, picks the regression that makes the relationship strongest, and reports "significant". With six candidates examined, one strong-looking relationship can appear by chance. The exploration was useful — it found a hypothesis — but it should be tested on **new data, a held-out sample, or a pre-registered analysis**.
+**Question.** A researcher explores six lifestyle variables for 500 students, notices sleep looks related to scores, picks the regression that makes it strongest and reports it as "significant". What is wrong, and what should be done?
+
+**Solution.** A researcher explores sleep, exercise, screen time, breakfast, caffeine and study time for 500 students, notices sleep looks related to scores, picks the regression that makes the relationship strongest, and reports "significant". With six candidates examined, one strong-looking relationship can appear by chance. The exploration was useful — it found a hypothesis — but it should be tested on **new data, a held-out sample, or a pre-registered analysis**.
 :::
 
 > Exploration uses data to discover what *might* be interesting; confirmation uses independent or properly controlled evidence to decide whether it is likely to be *genuine*.
@@ -202,13 +206,17 @@ m3-p028|Figure 32 — Possible forms of association
 Two variables can be related positively or negatively and linearly; non-linearly; monotonically but non-linearly; through a **threshold**; through an **interaction** with a third variable; through **clusters**; not at all; only because of **outliers**; or **differently (even reversed) in different subgroups**. So look at relationships both **overall and within relevant subgroups**.
 
 :::example Exercise and blood pressure, stratified (Example 68)
-Across 1,000 adults, more exercise goes with lower blood pressure, strongly. Split by age: weak in young adults, moderate in middle age, strong in older adults. Part of the overall association reflects that older adults both exercise less and have higher blood pressure — the aggregate pattern does not describe every group.
+**Question.** Across 1,000 adults, more exercise goes with clearly lower blood pressure. Before reporting this as one relationship, what should you check, and what might you find?
+
+**Solution.** Across 1,000 adults, more exercise goes with lower blood pressure, strongly. Split by age: weak in young adults, moderate in middle age, strong in older adults. Part of the overall association reflects that older adults both exercise less and have higher blood pressure — the aggregate pattern does not describe every group.
 :::
 
 **Association is not causation.** A relationship between $X$ and $Y$ can arise because $X$ causes $Y$; $Y$ causes $X$ (**reverse causation**); a third variable drives both (**confounding**); the **sampling/selection** process created it; **measurement or processing** created it; or **chance**. EDA can describe direction, strength and form — it cannot tell which explanation is right. Causal claims need randomised experiments (RCTs) or explicit causal models and assumptions (Pearl).
 
 :::example Exercise and blood pressure, causally (Example 69)
-A clear negative association in 2,000 adults is compatible with: exercise lowers BP; people with high BP exercise less (reverse); healthier diet/lower stress/better healthcare go with both (confounding); people who choose to exercise differ systematically (selection). A randomised exercise programme would settle it.
+**Question.** A clear negative association between exercise and blood pressure is found in 2,000 adults. Apart from "exercise lowers blood pressure", what could explain it, and how would you settle it?
+
+**Solution.** A clear negative association in 2,000 adults is compatible with: exercise lowers BP; people with high BP exercise less (reverse); healthier diet/lower stress/better healthcare go with both (confounding); people who choose to exercise differ systematically (selection). A randomised exercise programme would settle it.
 :::
 
 :::remember
@@ -245,11 +253,15 @@ Missing data carry information about how the data were generated, and they affec
 Big subgroup differences cause **unequal effective sample sizes**, **differential imputation error**, **distorted feature distributions** and **unequal model reliability** — and an overall missing percentage can hide all of this.
 
 :::example Income missing by insurance group (Example 71)
-Diabetes-risk data: income missing for 55% of Medicare (elderly) patients, 10% of Medicaid (income is documented to qualify) and 25% of privately insured. Dropping incomplete rows keeps 45% / 90% / 75% of each group, so Medicaid patients dominate what the model learns about income. Imputation is least accurate for Medicare; the observed Medicare incomes may come from an unrepresentative subset; and predictions are least reliable for Medicare patients — hidden behind one overall AUC. **Remedies:** report missingness by subgroup (in the datasheet), add **missingness-indicator** features, evaluate performance per subgroup (in the model card), and consider not using income for a group where it is mostly missing.
+**Question.** In diabetes-risk data, income is missing for 55% of Medicare, 10% of Medicaid and 25% of privately insured patients. What happens if incomplete rows are dropped, and what should be done instead?
+
+**Solution.** Diabetes-risk data: income missing for 55% of Medicare (elderly) patients, 10% of Medicaid (income is documented to qualify) and 25% of privately insured. Dropping incomplete rows keeps 45% / 90% / 75% of each group, so Medicaid patients dominate what the model learns about income. Imputation is least accurate for Medicare; the observed Medicare incomes may come from an unrepresentative subset; and predictions are least reliable for Medicare patients — hidden behind one overall AUC. **Remedies:** report missingness by subgroup (in the datasheet), add **missingness-indicator** features, evaluate performance per subgroup (in the model card), and consider not using income for a group where it is mostly missing.
 :::
 
 :::example Lab tests by risk group (Example 70)
-Labs missing for 2% of low-risk, 4% of moderate-risk and 15% of high-risk patients: the available lab data under-represent high-risk patients, so a model trained on complete cases may do worst exactly where it matters.
+**Question.** Lab results are missing for 2% of low-risk, 4% of moderate-risk and 15% of high-risk patients. Why does this matter for a model trained on complete cases?
+
+**Solution.** Labs missing for 2% of low-risk, 4% of moderate-risk and 15% of high-risk patients: the available lab data under-represent high-risk patients, so a model trained on complete cases may do worst exactly where it matters.
 :::
 
 :::remember

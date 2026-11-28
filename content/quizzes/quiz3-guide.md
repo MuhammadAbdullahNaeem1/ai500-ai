@@ -2,6 +2,7 @@
 
 <div class="pdf-links">
 <a href="quiz3-numericals.html">★ Quiz 3 numericals</a>
+<a href="quiz3-quick-mocks.html">★ Quick mocks (gist answers)</a>
 <a href="pdfs/quizzes/Quiz-3-Practice-Set-shared.pdf">★ Shared practice set (PDF)</a>
 <a href="m3-answers-1.html">★ Back questions Q1–36</a>
 <a href="m3-answers-2.html">★ Back questions Q37–72</a>

@@ -26,13 +26,17 @@ $$
 $$
 
 :::example Notes Q38: $\{2,3,3,4,100\}$
-$\bar x=\dfrac{2+3+3+4+100}{5}=\dfrac{112}{5}=22.4$, and $\tilde x=3$ (the 3rd of 5 ordered values).
+**Question.** Find the mean and median of $\{2,3,3,4,100\}$. Which one describes a typical value better, and what does the gap between them tell you?
+
+**Solution.** $\bar x=\dfrac{2+3+3+4+100}{5}=\dfrac{112}{5}=22.4$, and $\tilde x=3$ (the 3rd of 5 ordered values).
 
 **Interpretation:** four of the five values lie between 2 and 4; the single 100 drags the mean to 22.4, which describes none of the observations. The median is ==resistant to the extreme value==. A large mean–median gap signals @@right skew@@, an @@extreme observation@@, a @@mixture@@, or a @@data-quality problem@@ — check which before choosing a summary.
 :::
 
 :::example Weighted mean
-Two sections: 30 students average 70, 10 students average 80. The overall mean is **not** $(70+80)/2=75$:
+**Question.** Section A has 30 students with an average of 70; Section B has 10 students with an average of 80. What is the overall class average?
+
+**Solution.** Two sections: 30 students average 70, 10 students average 80. The overall mean is **not** $(70+80)/2=75$:
 $$
 \bar x_w=\frac{30(70)+10(80)}{30+10}=\frac{2100+800}{40}=72.5 .
 $$
@@ -46,7 +50,9 @@ s^2=\frac{1}{n-1}\sum(x_i-\bar x)^2,\quad s=\sqrt{s^2},\quad \text{IQR}=Q_3-Q_1,
 $$
 
 :::example Sample variance of $\{4,8,6,5,7\}$
-$\bar x=30/5=6$. Deviations $-2,2,0,-1,1$; squares $4,4,0,1,1$, sum $10$.
+**Question.** Compute the sample variance and standard deviation of $\{4,8,6,5,7\}$.
+
+**Solution.** $\bar x=30/5=6$. Deviations $-2,2,0,-1,1$; squares $4,4,0,1,1$, sum $10$.
 $$
 s^2=\frac{10}{5-1}=2.5,\qquad s=\sqrt{2.5}\approx1.58 .
 $$
@@ -54,7 +60,9 @@ $$
 :::
 
 :::example Ten ED waiting times (minutes): $12,15,18,20,22,25,28,30,35,95$
-1. **Centre:** $\bar x=300/10=30$; median $=(22+25)/2=23.5$. Mean > median → right skew.
+**Question.** Ten emergency-department waiting times (minutes) are $12,15,18,20,22,25,28,30,35,95$. Find the mean and median, the quartiles, IQR and boxplot fences, the SD with and without 95, and the MAD. Which summary would you report, and what should happen to the 95?
+
+**Solution.** 1. **Centre:** $\bar x=300/10=30$; median $=(22+25)/2=23.5$. Mean > median → right skew.
 2. **Quartiles** (NumPy/Type 7, position $1+(n-1)q$): $Q_1$ at position $3.25$ → $18+0.25(20-18)=18.5$; $Q_3$ at position $7.75$ → $28+0.75(30-28)=29.5$. $\text{IQR}=11$.
 3. **Fences:** $18.5-1.5(11)=2$ and $29.5+1.5(11)=46$. Only **95** lies outside → plotted as an individual point.
 4. **SD:** $s\approx23.9$ with the 95, but $\approx7.4$ without it — ==one value triples the SD==.
@@ -75,7 +83,9 @@ For sorted data $x_{(1)}\le\dots\le x_{(n)}$ and a position $h$ between two rank
 | **Type 6** | $(n+1)p$ | Excel PERCENTILE.EXC, R type 6, Minitab |
 
 :::example Latencies $[120,135,142,150,165]$ ms; SLA: $Q_{0.8}\le155$
-- **Type 7:** $h=1+4(0.8)=4.2$ → $150+0.2(165-150)=153$ ms → ==passes==.
+**Question.** Five server latencies are $120,135,142,150,165$ ms. The contract requires the 80th percentile to be at most 155 ms. Does the system pass? Compute it with Type 7 and with Type 6.
+
+**Solution.** - **Type 7:** $h=1+4(0.8)=4.2$ → $150+0.2(165-150)=153$ ms → ==passes==.
 - **Type 6:** $h=6(0.8)=4.8$ → $150+0.8(15)=162$ ms → **fails**.
 
 Same five numbers, opposite verdicts, a 9 ms gap caused only by the software default. With small $n$ (notes: flag $n<30$), state the quantile method in the report and in the contract.
@@ -88,7 +98,9 @@ $$
 $$
 
 :::example $\{1,2,2,3,3,3,4,12\}$
-Mean $=30/8=3.75$, median $=3$. Cubed deviations are dominated by $(12-3.75)^3\approx561.5$, so $\gamma_1\approx1.96>0$: a **long right tail**, caused by one value. This is why the notes warn that ==skewness statistics are themselves sensitive to extremes== — read them with a histogram or boxplot. $\gamma_1\approx0$ means roughly symmetric, **not** necessarily normal.
+**Question.** For $\{1,2,2,3,3,3,4,12\}$, compare the mean and median and find the sign of the skewness. What is causing it?
+
+**Solution.** Mean $=30/8=3.75$, median $=3$. Cubed deviations are dominated by $(12-3.75)^3\approx561.5$, so $\gamma_1\approx1.96>0$: a **long right tail**, caused by one value. This is why the notes warn that ==skewness statistics are themselves sensitive to extremes== — read them with a histogram or boxplot. $\gamma_1\approx0$ means roughly symmetric, **not** necessarily normal.
 :::
 
 ## 5. Association: covariance, Pearson, Spearman
@@ -98,18 +110,24 @@ s_{XY}=\frac{1}{n-1}\sum(x_i-\bar x)(y_i-\bar y),\qquad r=\frac{s_{XY}}{s_Xs_Y},
 $$
 
 :::example $x=(1,2,3,4,5)$, $y=(2,4,5,3,6)$
-$\bar x=3$, $\bar y=4$. Products of deviations: $(-2)(-2)+(-1)(0)+(0)(1)+(1)(-1)+(2)(2)=4+0+0-1+4=7$.
+**Question.** For $x=(1,2,3,4,5)$ and $y=(2,4,5,3,6)$, compute the covariance, Pearson $r$ and Spearman $\rho_S$, and interpret them.
+
+**Solution.** $\bar x=3$, $\bar y=4$. Products of deviations: $(-2)(-2)+(-1)(0)+(0)(1)+(1)(-1)+(2)(2)=4+0+0-1+4=7$.
 - $s_{XY}=7/4=1.75$ (units: units of $x$ × units of $y$).
 - $s_X^2=10/4$, $s_Y^2=10/4$, so $r=\dfrac{7}{\sqrt{10}\sqrt{10}}=0.70$ — moderately strong positive **linear** association.
 - **Spearman:** ranks of $y$ are $1,3,4,2,5$; differences from the ranks of $x$ are $0,-1,-1,2,0$, $\sum d_i^2=6$, so $\rho_S=1-\dfrac{6(6)}{5(24)}=1-0.3=0.70$.
 :::
 
 :::example $r=0$ but a perfect relationship (notes Q48)
-$X=(-2,-1,0,1,2)$, $Y=X^2=(4,1,0,1,4)$. $\bar X=0$, and $\sum X_i(Y_i-\bar Y)=\sum X_iY_i-\bar Y\sum X_i=(-8-1+0+1+8)-0=0$, so $r=0$. $Y$ is completely determined by $X$, but the relationship is **symmetric and non-linear**. ==$r=0$ means no *linear* association, not no relationship== — always look at the scatterplot.
+**Question.** Notes Q48: can two variables have Pearson $r=0$ and still be perfectly related? Show it with $X=(-2,-1,0,1,2)$ and $Y=X^2$.
+
+**Solution.** $X=(-2,-1,0,1,2)$, $Y=X^2=(4,1,0,1,4)$. $\bar X=0$, and $\sum X_i(Y_i-\bar Y)=\sum X_iY_i-\bar Y\sum X_i=(-8-1+0+1+8)-0=0$, so $r=0$. $Y$ is completely determined by $X$, but the relationship is **symmetric and non-linear**. ==$r=0$ means no *linear* association, not no relationship== — always look at the scatterplot.
 :::
 
 :::example One outlier creates a correlation
-Ten points with no relation ($r\approx-0.01$); add one point far out at $(40,40)$ and Pearson jumps to $r\approx0.95$, while Spearman is only $\approx0.34$. This is the notes' "influence of outliers" limitation of heatmaps: !!a strong $r$ may be one observation!! — inspect the scatterplot and compare with Spearman.
+**Question.** Ten points show no relationship ($r\approx-0.01$). One extra point is added far out at $(40,40)$. What happens to Pearson $r$ and Spearman $\rho_S$, and what should the analyst do?
+
+**Solution.** Ten points with no relation ($r\approx-0.01$); add one point far out at $(40,40)$ and Pearson jumps to $r\approx0.95$, while Spearman is only $\approx0.34$. This is the notes' "influence of outliers" limitation of heatmaps: !!a strong $r$ may be one observation!! — inspect the scatterplot and compare with Spearman.
 :::
 
 **Covariance is unit-dependent:** measuring $X$ in cm instead of m multiplies $s_{XY}$ by 100 but leaves $r$ unchanged — which is why covariances are not comparable across pairs and correlation is.
@@ -121,7 +139,9 @@ r_j=\frac{\#\text{ missing in feature }j}{n},\qquad r_i=\frac{\#\text{ missing f
 $$
 
 :::example Notes Q19 and Example 71
-- Income missing for 450 of 2,000 patients: $r_j=450/2000=0.225$ (22.5%). To see whether it is concentrated in groups, compute $P(\text{missing}\mid G=g)$ by age band, insurance, hospital, etc. — the overall 22.5% can hide one group at 60%.
+**Question.** Notes Q19: income is missing for 450 of 2,000 patients. Compute the variable-level missingness rate and say how to check whether it is concentrated in some groups. Then: what is the record-level rate for a record missing 3 of 12 features? And in Example 71 (10,000 patients per insurance group, income missing 55%, 10% and 25%), how many complete cases remain per group, and why does it matter?
+
+**Solution.** - Income missing for 450 of 2,000 patients: $r_j=450/2000=0.225$ (22.5%). To see whether it is concentrated in groups, compute $P(\text{missing}\mid G=g)$ by age band, insurance, hospital, etc. — the overall 22.5% can hide one group at 60%.
 - A record missing 3 of 12 features has $r_i=3/12=0.25$.
 - **Example 71:** 10,000 patients per group; income missing 55% (Medicare), 10% (Medicaid), 25% (private). Complete-case analysis keeps $4{,}500$, $9{,}000$ and $7{,}500$ → Medicaid dominates what the model learns about income. ==Effective sample sizes become unequal==.
 :::
@@ -137,34 +157,46 @@ $$
 | log | $\log(1+x)$ |
 
 :::example Fit on training, apply to test
-Training ages $20,30,40,50,60$: $\mu=40$, $s=\sqrt{1000/4}\approx15.81$.
+**Question.** Training ages are $20,30,40,50,60$. Standardize them, then standardize a test patient aged 70. Also give the min–max and robust-scaled values of 45.
+
+**Solution.** Training ages $20,30,40,50,60$: $\mu=40$, $s=\sqrt{1000/4}\approx15.81$.
 - Training $z$-scores: $-1.26,-0.63,0,0.63,1.26$.
 - A **test** patient aged 70: $z=(70-40)/15.81\approx1.90$ — computed with the **training** $\mu$ and $s$. !!Recomputing $\mu$ and $s$ with the test data included is leakage!! (notes §3.5.2).
 - Min–max of 45: $(45-20)/(60-20)=0.625$. Robust of 45: median 40, IQR $50-30=20$ → $(45-40)/20=0.25$.
 :::
 
 :::example Why min–max fails with an outlier
-Incomes $30\text{k},45\text{k},60\text{k},80\text{k},2{,}000\text{k}$ → min–max values $0,\ 0.008,\ 0.015,\ 0.025,\ 1$. The four ordinary incomes are squashed into $[0,0.03]$ because ==one extreme value sets the range==. Robust scaling or $\log(1+x)$ is better here.
+**Question.** Incomes are 30k, 45k, 60k, 80k and 2,000k. Min–max scale them. What goes wrong, and what would you use instead?
+
+**Solution.** Incomes $30\text{k},45\text{k},60\text{k},80\text{k},2{,}000\text{k}$ → min–max values $0,\ 0.008,\ 0.015,\ 0.025,\ 1$. The four ordinary incomes are squashed into $[0,0.03]$ because ==one extreme value sets the range==. Robust scaling or $\log(1+x)$ is better here.
 :::
 
 :::example Log and unit-vector
-$\log(1+x)$ for $x=0,9,99,999,9999$ gives $0,\ 2.30,\ 4.61,\ 6.91,\ 9.21$: each tenfold increase adds about $2.3$ — large values are compressed, and the model now reads **relative** changes. Unit vector: $(3,4)/\sqrt{9+16}=(0.6,0.8)$, length 1 — only the direction is kept.
+**Question.** Apply $\log(1+x)$ to $0,9,99,999,9999$, and unit-vector scale $(3,4)$. What does each transformation do to the data?
+
+**Solution.** $\log(1+x)$ for $x=0,9,99,999,9999$ gives $0,\ 2.30,\ 4.61,\ 6.91,\ 9.21$: each tenfold increase adds about $2.3$ — large values are compressed, and the model now reads **relative** changes. Unit vector: $(3,4)/\sqrt{9+16}=(0.6,0.8)$, length 1 — only the direction is kept.
 :::
 
 ## 8. Encoding categorical variables
 
 :::example One-hot with a reference category (notes Example 100)
-Gender $\in\{\text{Male},\text{Female},\text{Other}\}$; drop **Other**: $\hat y=\beta_0+\beta_1\text{Male}+\beta_2\text{Female}$. Other → $\beta_0$; Male → $\beta_0+\beta_1$; Female → $\beta_0+\beta_2$. With $\beta_0=50$, $\beta_1=4$, $\beta_2=-2$: Other 50, Male 54, Female 48. $\beta_1$ is the Male–Other difference. Keeping all three dummies **and** an intercept makes the columns perfectly dependent (they sum to 1).
+**Question.** Gender has three categories: Male, Female, Other. One-hot encode it for a linear model with Other as the reference. With $\beta_0=50$, $\beta_1=4$ (Male), $\beta_2=-2$ (Female), give each group's prediction. Why can't you keep all three dummies and an intercept?
+
+**Solution.** Gender $\in\{\text{Male},\text{Female},\text{Other}\}$; drop **Other**: $\hat y=\beta_0+\beta_1\text{Male}+\beta_2\text{Female}$. Other → $\beta_0$; Male → $\beta_0+\beta_1$; Female → $\beta_0+\beta_2$. With $\beta_0=50$, $\beta_1=4$, $\beta_2=-2$: Other 50, Male 54, Female 48. $\beta_1$ is the Male–Other difference. Keeping all three dummies **and** an intercept makes the columns perfectly dependent (they sum to 1).
 
 Columns needed: $K$ categories → $K-1$ dummies with an intercept. 40,000 ZIP codes → 39,999 sparse columns, which is why one-hot fails at **high cardinality**.
 :::
 
 :::example Frequency encoding (notes Example 101)
-Cities LHR ×4, KHI ×3, ISL ×2, PEW ×1 among 10 customers → LHR 0.4, KHI 0.3, ISL 0.2, PEW 0.1. One column instead of four. !!Two cities with equal frequencies get the same value even if they behave very differently!! (notes Table 33).
+**Question.** Ten customers live in LHR (4), KHI (3), ISL (2) and PEW (1). Frequency-encode city. What is one limitation of this encoding?
+
+**Solution.** Cities LHR ×4, KHI ×3, ISL ×2, PEW ×1 among 10 customers → LHR 0.4, KHI 0.3, ISL 0.2, PEW 0.1. One column instead of four. !!Two cities with equal frequencies get the same value even if they behave very differently!! (notes Table 33).
 :::
 
 :::example Target encoding, smoothing, and the notes' slip (Examples 102–103)
-Occupations with default outcomes: Teacher $0,0,1$ → $1/3\approx0.33$; Driver $1,1,0$ → $2/3\approx0.67$; a lone Engineer who defaulted → $1/1=1.00$, i.e. ==the feature *is* the label== (target leakage). Global default rate $3/6=0.5$.
+**Question.** Default outcomes by occupation are Teacher $0,0,1$; Driver $1,1,0$; Engineer $1$ (one person). Target-encode occupation, explain the problem with the Engineer value, and smooth it with $\lambda=10$.
+
+**Solution.** Occupations with default outcomes: Teacher $0,0,1$ → $1/3\approx0.33$; Driver $1,1,0$ → $2/3\approx0.67$; a lone Engineer who defaulted → $1/1=1.00$, i.e. ==the feature *is* the label== (target leakage). Global default rate $3/6=0.5$.
 
 **Smoothing** with $\lambda=10$:
 $$
@@ -178,7 +210,9 @@ $$
 ## 9. Interactions and polynomial features
 
 :::example Interaction (notes §3.5.7)
-$\hat y=\beta_0+\beta_1x_1+\beta_2x_2+\beta_3x_1x_2$, so $\dfrac{\partial\hat y}{\partial x_1}=\beta_1+\beta_3x_2$. With expenditure $=5+0.3\,\text{income}+2\,\text{size}+0.1\,\text{income}\times\text{size}$: the effect of one more unit of income is $0.3+0.1(2)=0.5$ for a household of 2 and $0.3+0.1(5)=0.8$ for a household of 5. ==The effect of $x_1$ depends on $x_2$== whenever $\beta_3\neq0$.
+**Question.** Expenditure $=5+0.3\,\text{income}+2\,\text{size}+0.1\,\text{income}\times\text{size}$. What is the effect of one more unit of income for a household of 2, and for a household of 5?
+
+**Solution.** $\hat y=\beta_0+\beta_1x_1+\beta_2x_2+\beta_3x_1x_2$, so $\dfrac{\partial\hat y}{\partial x_1}=\beta_1+\beta_3x_2$. With expenditure $=5+0.3\,\text{income}+2\,\text{size}+0.1\,\text{income}\times\text{size}$: the effect of one more unit of income is $0.3+0.1(2)=0.5$ for a household of 2 and $0.3+0.1(5)=0.8$ for a household of 5. ==The effect of $x_1$ depends on $x_2$== whenever $\beta_3\neq0$.
 :::
 
 **Polynomial feature count:** degree 2 on $p$ variables gives $p$ linear terms + $p$ squares + $\binom p2$ products $=p+\frac{p(p+1)}{2}$. For $p=2$: $x_1,x_2,x_1^2,x_2^2,x_1x_2$ (5). For $p=10$: $10+55=65$. That rapid growth is the notes' "excessive dimensionality" risk.
@@ -186,7 +220,9 @@ $\hat y=\beta_0+\beta_1x_1+\beta_2x_2+\beta_3x_1x_2$, so $\dfrac{\partial\hat y}
 ## 10. Time-window features
 
 :::example Daily spend $x_1,\dots,x_6=100,120,90,150,130,400$; predicting at day 6
-Use only days 1–5 (information available **before** the prediction):
+**Question.** Daily spend on days 1–6 is $100,120,90,150,130,400$. To predict on day 6, compute lag-1, the difference, the percentage change, and the 3-day rolling mean and SD using only earlier days. Which window choice would leak?
+
+**Solution.** Use only days 1–5 (information available **before** the prediction):
 - lag-1: $x_5=130$; difference $\Delta x_5=130-150=-20$; percentage change $-20/150=-13.3\%$.
 - rolling mean, $w=3$: $(90+150+130)/3=123.3$; rolling SD $=\sqrt{\frac{(90-123.3)^2+(150-123.3)^2+(130-123.3)^2}{2}}\approx30.6$.
 
@@ -200,7 +236,9 @@ x_{\sin}=\sin\frac{2\pi x}{P},\qquad x_{\cos}=\cos\frac{2\pi x}{P}.
 $$
 
 :::example Hours ($P=24$)
-| hour | $\sin$ | $\cos$ |
+**Question.** Encode the hours 0, 6, 12, 18 and 23 cyclically with $P=24$. Show that 23:00 and 00:00 end up close together.
+
+**Solution.** | hour | $\sin$ | $\cos$ |
 |---|---|---|
 | 0 | 0 | 1 |
 | 6 | 1 | 0 |
@@ -224,7 +262,9 @@ $$
 $$
 
 :::example A biased million
-Population $N=10{,}000{,}000$, dataset $n=1{,}000{,}000$, $\sigma_X=1$, and a small inclusion–outcome correlation $\rho_{R,X}=0.05$:
+**Question.** A dataset of $n=1{,}000{,}000$ comes from a population of $N=10{,}000{,}000$, with inclusion–outcome correlation $\rho_{R,X}=0.05$ and $\sigma_X=1$. How large is the error in the mean, and how does it compare with a simple random sample of the same size?
+
+**Solution.** Population $N=10{,}000{,}000$, dataset $n=1{,}000{,}000$, $\sigma_X=1$, and a small inclusion–outcome correlation $\rho_{R,X}=0.05$:
 $$
 \text{error}=0.05\sqrt{\frac{9{,}000{,}000}{1{,}000{,}000}}(1)=0.05\times3=0.15 .
 $$

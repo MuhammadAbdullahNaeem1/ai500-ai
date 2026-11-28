@@ -192,7 +192,9 @@ The $q$-quantile $Q_q$ has about a fraction $q$ of observations below it: $Q_{0.
 **Estimation conventions differ** between software, which matters for small $n$:
 
 :::example The 80th-percentile SLA (Example 91)
-Latencies $[120,135,142,150,165]$ ms; the SLA requires $Q_{0.8}\le155$.
+**Question.** Five server latencies are $120,135,142,150,165$ ms, and the contract requires the 80th percentile to be at most 155 ms. Does the system pass?
+
+**Solution.** Latencies $[120,135,142,150,165]$ ms; the SLA requires $Q_{0.8}\le155$.
 - **Type 7** (NumPy default): position $1+(n-1)p=1+4(0.8)=4.2$ → $150+0.2(165-150)=153$ ms → **passes**.
 - **Type 6** (Excel PERCENTILE.EXC, R type 6): position $(n+1)p=6(0.8)=4.8$ → $150+0.8(15)=162$ ms → **fails**.
 
@@ -265,7 +267,9 @@ This covers scaling, imputation, categorical and **target** encoding, feature se
 **Why scale?** Income (0 to $10^7$) next to a debt ratio (0 to 1) dominates any distance just because of its units; ridge/lasso penalties also only make sense on comparable scales. **Tree-based models** split on thresholds and are much less scale-sensitive. "Normalization" means different things in different fields — say exactly which operation.
 
 :::example Choosing transformations (Example 96)
-Log-income (skewed, but now not in dollars — explain it); $\log(1+\text{length of stay})$ (handles zeros, helps constant-variance models); log–log website visits vs sales (now linear, coefficients read as percentage changes); age$^2$/splines/age bands for mortality risk (non-linear effect); fraud model trained on log(amount) but fed raw amounts in production (**train–serving inconsistency**); a transform that lifts accuracy from 82% to 84% but can't be explained or reproduced (not worth it).
+**Question.** For each case, would you transform the variable, and what is the catch? Skewed income; length of stay with zeros; website visits against sales; age and mortality risk; a fraud model trained on log(amount); a transform that lifts accuracy from 82% to 84% but cannot be explained.
+
+**Solution.** Log-income (skewed, but now not in dollars — explain it); $\log(1+\text{length of stay})$ (handles zeros, helps constant-variance models); log–log website visits vs sales (now linear, coefficients read as percentage changes); age$^2$/splines/age bands for mortality risk (non-linear effect); fraud model trained on log(amount) but fed raw amounts in production (**train–serving inconsistency**); a transform that lifts accuracy from 82% to 84% but can't be explained or reproduced (not worth it).
 :::
 
 ## 3.5.5 Binning
