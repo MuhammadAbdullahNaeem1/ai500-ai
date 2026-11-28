@@ -208,7 +208,7 @@ $$z_{180}=\frac{180-81.4}{32.8}\approx3.0$$
 !!The outlier inflates the very mean and $s$ used to judge it.!! Without 180, the mean is 71.5 and $s$ is 3.0. With it, the mean jumps to 81.4 and $s$ to 32.8. The quartiles barely change, which is why the notes call the IQR “a more robust alternative”.
 
 :::warn Quartiles can differ slightly by method
-Software such as NumPy interpolates and gives $Q_1=69.5$, $Q_3=74.5$ for the heart-rate data. The fences become $[62,\ 82]$ and 180 is still flagged. In an exam, show your working so your method is clear. The notes do not fix one hand method.
+Software such as NumPy interpolates and gives $Q_1=69.5$, $Q_3=74.5$ for the heart-rate data. The fences become $[62,\ 82]$ and 180 is still flagged. The Module 3 notes demonstrate Type 7 (Example 91), so for Quiz 3 onwards use Type 7 and say so; see [Quiz 3 numericals](quiz3-numericals.html#how-to-find-a-quartile-by-type-7-step-by-step).
 
 > **Notes wording** — “Different statistical software packages can therefore produce slightly different sample quantiles because they use different interpolation or estimation conventions.” (M3 §3.4.6)
 :::

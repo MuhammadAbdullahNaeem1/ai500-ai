@@ -45,6 +45,8 @@ The weights are the group sizes; !!averaging group means without weights over-co
 
 ## 2. Spread: variance, SD, IQR, fences, MAD
 
+**MAD** is the **median absolute deviation**: find the median, measure each value's distance from it, then take the median of those distances. Because it uses medians, extreme values barely move it.
+
 $$
 s^2=\frac{1}{n-1}\sum(x_i-\bar x)^2,\quad s=\sqrt{s^2},\quad \text{IQR}=Q_3-Q_1,\quad \text{fences } Q_1-1.5\,\text{IQR},\ Q_3+1.5\,\text{IQR},\quad \text{MAD}=\operatorname{median}|x_i-\tilde x|.
 $$
@@ -81,6 +83,73 @@ For sorted data $x_{(1)}\le\dots\le x_{(n)}$ and a position $h$ between two rank
 |---|---|---|
 | **Type 7** | $1+(n-1)p$ | NumPy, pandas, R default, Excel PERCENTILE.INC |
 | **Type 6** | $(n+1)p$ | Excel PERCENTILE.EXC, R type 6, Minitab |
+
+### How to find a quartile by Type 7, step by step
+
+This is the method the notes demonstrate (Example 91) and name for reports: "inclusive linear interpolation, Type 7". Use it in the quiz and write one line saying so.
+
+**Rule:** sort the data, then
+
+$$
+\text{position}=1+(n-1)\times q,\qquad q=0.25\ (Q_1),\quad 0.5\ (\text{median}),\quad 0.75\ (Q_3).
+$$
+
+1. **Whole-number position** (such as 3): the quartile is that value.
+2. **Position with a fraction** (such as 3.5 or 7.75): the whole part gives the **lower value** to start from, the fraction says **how far to move** towards the next value.
+$$
+\text{quartile}=\text{lower value}+\text{fraction}\times(\text{next value}-\text{lower value})
+$$
+
+The same rule works for odd and even $n$; only whether the position is whole or fractional changes.
+
+:::example Odd count, positions land on whole numbers ($n=9$)
+**Question.** Find $Q_1$, the median, $Q_3$, the IQR and the fences for $3,5,7,8,10,12,15,18,40$ using Type 7. Is any value flagged?
+
+**Solution.**
+
+| position | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| value | 3 | 5 | **7** | 8 | **10** | 12 | **15** | 18 | 40 |
+
+- $Q_1$: position $=1+8(0.25)=3$ → the 3rd value, $Q_1=7$.
+- Median: position $=1+8(0.5)=5$ → the 5th value, $10$.
+- $Q_3$: position $=1+8(0.75)=7$ → the 7th value, $Q_3=15$.
+
+$\text{IQR}=15-7=8$. Fences: $7-1.5(8)=-5$ and $15+1.5(8)=27$. **40 is above 27, so it is flagged.**
+:::
+
+:::example Odd count, positions land halfway ($n=11$)
+**Question.** Find $Q_1$, $Q_3$, the IQR and the fences for the heart rates $67,68,69,70,71,72,73,74,75,76,180$ using Type 7. Is any value flagged?
+
+**Solution.**
+
+| position | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| value | 67 | 68 | **69** | **70** | 71 | 72 | 73 | **74** | **75** | 76 | 180 |
+
+- $Q_1$: position $=1+10(0.25)=3.5$ → halfway from the 3rd value (69) to the 4th (70): $Q_1=69+0.5(70-69)=69.5$.
+- $Q_3$: position $=1+10(0.75)=8.5$ → halfway from the 8th value (74) to the 9th (75): $Q_3=74+0.5(75-74)=74.5$.
+
+$\text{IQR}=74.5-69.5=5$. Fences: $69.5-7.5=62$ and $74.5+7.5=82$. **180 is above 82, so it is flagged.**
+:::
+
+:::example Even count ($n=10$)
+**Question.** Find $Q_1$ and $Q_3$ for the waiting times $12,15,18,20,22,25,28,30,35,95$ using Type 7.
+
+**Solution.** The 3rd and 4th values are 18 and 20; the 7th and 8th are 28 and 30.
+- $Q_1$: position $=1+9(0.25)=3.25$ → a quarter of the way from 18 to 20: $Q_1=18+0.25(2)=18.5$.
+- $Q_3$: position $=1+9(0.75)=7.75$ → three-quarters of the way from 28 to 30: $Q_3=28+0.75(2)=29.5$.
+
+So $Q_3$ is neither 28 nor 30 but between them.
+:::
+
+:::note What "flagged" means
+A value is **flagged** when it lies outside the fences $[Q_1-1.5\,\text{IQR},\ Q_3+1.5\,\text{IQR}]$. On a boxplot it is drawn as a separate point beyond the whisker. Flagged means **look at it more closely**, not delete it: a real extreme (a genuinely long wait) is kept, and a confirmed recording error is corrected. ==These methods identify observations for further investigation rather than providing automatic criteria for deletion.== (notes §2.5.2)
+:::
+
+:::warn Another hand method gives slightly different numbers
+Splitting the data into halves and taking the median of each half gives $Q_1=18$, $Q_3=30$ for the waiting times. It is a valid method, but the notes demonstrate Type 7, so use Type 7 and state it. Here both methods flag the 95.
+:::
 
 :::example Latencies $[120,135,142,150,165]$ ms; SLA: $Q_{0.8}\le155$
 **Question.** Five server latencies are $120,135,142,150,165$ ms. The contract requires the 80th percentile to be at most 155 ms. Does the system pass? Compute it with Type 7 and with Type 6.
