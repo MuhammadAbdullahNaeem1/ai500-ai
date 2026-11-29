@@ -4,6 +4,7 @@ Every calculation Module 3 (3.1–3.5) supports, taught step by step. Each worke
 
 <div class="pdf-links">
 <a href="quiz3-guide.html">Quiz 3 guide</a>
+<a href="quiz3-formulas.html">Formula sheet</a>
 <a href="quiz3-quick-mocks.html">Quick mocks</a>
 <a href="m3-answers-1.html">Back questions Q1–36</a>
 <a href="m3-answers-2.html">Back questions Q37–72</a>

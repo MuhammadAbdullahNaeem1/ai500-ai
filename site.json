@@ -27,6 +27,11 @@
       "file": "quizzes/quiz3-numericals.md"
     },
     {
+      "id": "quiz3-formulas",
+      "title": "★ Formula sheet",
+      "file": "quizzes/quiz3-formulas.md"
+    },
+    {
       "id": "quiz3-quick-mocks",
       "title": "★ Quick mocks (gist answers)",
       "file": "quizzes/quiz3-quick-mocks.md"
