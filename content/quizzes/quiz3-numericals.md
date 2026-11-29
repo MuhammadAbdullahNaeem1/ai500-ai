@@ -453,7 +453,15 @@ Here $n$ is the number of records and $p$ the number of features.
 | 50 | $10/15.81$ | 0.63 |
 | 60 | $20/15.81$ | 1.26 |
 
-**Step 3 — The test patient.** Use the **training** $\mu$ and $s$: $z=\dfrac{70-40}{15.81}\approx1.90$. !!Recomputing $\mu$ and $s$ with the test data included is leakage!! (notes §3.5.2).
+**Step 3 — The test patient.** A new patient aged 70 arrives. Reuse the mean and SD from Step 1, which came from the training ages only:
+$$
+z=\frac{70-40}{15.81}\approx1.90
+$$
+This is the correct method. Nothing leaks here.
+
+:::warn The mistake to avoid
+Do **not** add the test patient's 70 to the list and recompute the mean and SD from all six ages. That would give mean $=270/6=45$ and $s=\sqrt{1750/5}=18.71$, so $z=(70-45)/18.71\approx1.34$. The test patient's own age would have shaped the scale it is measured on, so it is no longer "unseen". !!Recomputing $\mu$ and $s$ with the test data included is leakage!! (notes §3.5.2): the notes call this train–test contamination.
+:::
 
 **Step 4 — Min–max of 45.** Training min 20, max 60: $\dfrac{45-20}{60-20}=\dfrac{25}{40}=0.625$.
 
