@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>★ Real Quiz 3 (solved) · AI 500</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16161a" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="topbar">
+  <button class="iconbtn" id="menuBtn" aria-label="Open contents" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="topbrand" href="index.html">AI 500<span>★ Real Quiz 3 (solved)</span></a>
+  <button class="iconbtn themebtn" aria-label="Toggle dark mode"><svg class="i-moon" viewBox="0 0 24 24" width="19" height="19"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="19" height="19"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="wrap">
+<aside class="side" id="side">
+  <div class="side-head">
+    <a class="brand" href="index.html">AI 500 — Foundations of AI<span>Foundations of AI · Fall 2026</span></a>
+    <button class="iconbtn themebtn" aria-label="Toggle dark mode"><svg class="i-moon" viewBox="0 0 24 24" width="17" height="17"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+  </div>
+  <nav><a href="index.html">Home</a>
+<a href="start-here.html">Start here (how to use)</a>
+<div class="nav-section">Final exam (Module 3)</div>
+<a href="final-guide.html">★ Final exam guide</a>
+<a href="final-numericals.html">★ Final numericals</a>
+<a href="final-code.html">★ Code questions</a>
+<a href="final-mock-a.html">★ Mock Final A</a>
+<a href="m3c-notes.html">Notes C — sampling, inference, testing</a>
+<a href="m3-answers-3.html">Back questions Q73–100</a>
+<a href="m3-scenarios-2.html">Scenarios S5 · Reflections R4–R5</a>
+<a href="quiz3-solved.html" class="on" aria-current="page">★ Real Quiz 3 (solved)</a>
+<div class="nav-section">Quiz 3 (28 Nov) — Module 3, §3.1–3.5</div>
+<a href="quiz3-guide.html">★ Quiz 3 guide</a>
+<a href="quiz3-numericals.html">★ Quiz 3 numericals</a>
+<a href="quiz3-formulas.html">★ Formula sheet</a>
+<a href="quiz3-quick-mocks.html">★ Quick mocks (gist answers)</a>
+<a href="m3-answers-1.html">★ Back questions Q1–36</a>
+<a href="m3-answers-2.html">★ Back questions Q37–72</a>
+<a href="m3-scenarios.html">★ Scenarios S1–S4 · Reflections R1–R3</a>
+<a href="quiz3-mock-a.html">★ Mock Quiz 3A</a>
+<a href="quiz3-mock-b.html">Mock Quiz 3B</a>
+<a href="quiz3-mock-c.html">Mock Quiz 3C</a>
+<div class="nav-section">Mid-term (31 Oct, Modules 1–2)</div>
+<a href="mid-guide.html">Mid guide</a>
+<a href="mid-mock-a.html">★ Mock Mid A</a>
+<a href="mid-mock-b.html">Mock Mid B</a>
+<a href="mid-mock-c.html">Mock Mid C</a>
+<div class="nav-section">Modules</div>
+<details class="grp"><summary>M1 · AI Landscape & Problem Framing</summary><a href="m1a-notes.html">Notes A — roots, philosophy, landscape</a><a href="m1b-notes.html">Notes B — pipeline, framing, failures</a><a href="m1-answers.html">Answers Q1–100</a><a href="m1-cases.html">Answers S, R, A</a></details>
+<details class="grp"><summary>M2 · Data Collection, Cleaning, Governance & Ethics</summary><a href="m2a-notes.html">Notes A — constructed data, sources, quality</a><a href="m2b-notes.html">Notes B — curation, cleaning, leakage</a><a href="m2c-notes.html">Notes C — documentation, governance, cases</a><a href="m2-definitions.html">★ Notes-exact definitions</a><a href="m2-answers-1.html">Answers Q1–50</a><a href="m2-answers-2.html">Answers Q51–100</a><a href="m2-scenarios.html">Scenarios S1–S5</a><a href="m2-reflections.html">Reflections R1–R5</a><a href="quiz2-numericals.html">★ Quiz 2 numericals</a></details>
+<details class="grp"><summary>M3 · EDA, Features & Statistical Thinking</summary><a href="m3a-notes.html">Notes A — EDA, unit of analysis, goals (3.1–3.2)</a><a href="m3b-notes.html">Notes B — plots, statistics, features (3.3–3.5)</a><a href="m3c-notes.html">Notes C — sampling, inference, testing (3.6–3.12)</a><a href="m3-answers-1.html">★ Back questions Q1–36</a><a href="m3-answers-2.html">★ Back questions Q37–72</a><a href="m3-answers-3.html">★ Back questions Q73–100</a><a href="m3-scenarios.html">★ Scenarios S1–S4 · Reflections R1–R3</a><a href="m3-scenarios-2.html">★ Scenarios S5 · Reflections R4–R5</a><a href="quiz3-numericals.html">★ Quiz 3 numericals</a><a href="m3-notes.html">Chapter map and PDF</a></details>
+<div class="nav-section">Quiz 2 (24 Oct)</div>
+<a href="quiz2-solved.html">★ Real Quiz 2 (solved)</a>
+<a href="quiz2-numericals.html">★ Quiz 2 numericals</a>
+<a href="quiz2-guide.html">Quiz 2 guide</a>
+<a href="quiz2-mock-a.html">★ Mock Quiz 2A</a>
+<a href="quiz2-mock-b.html">Mock Quiz 2B</a>
+<a href="quiz2-mock-c.html">Mock Quiz 2C</a>
+<div class="nav-section">Archive</div>
+<a href="quiz1-solved.html">Real Quiz 1 (solved)</a>
+<a href="assignments.html">Assignments & computational training</a>
+<a href="a2-missedcare.html">A2 Part A — MissedCare (your answers)</a>
+<details class="grp"><summary>PDFs & past material</summary><a href="resources.html">2026 course PDFs</a><a href="past-papers.html">Past exams & quizzes</a><a href="past-lectures.html">Past lectures</a><a href="past-practice.html">Problem sets & solutions</a><a href="past-tutorials.html">Tutorials & demo code</a></details></nav>
+  <div class="toc"><div class="toc-title">On this page</div><a href="#reading-a-histogram" class="">Reading a histogram</a><a href="#comparing-boxplots" class="">Comparing boxplots</a><a href="#interpreting-a-scatterplot" class="">Interpreting a scatterplot</a><a href="#reading-a-correlation-heatmap" class="">Reading a correlation heatmap</a><a href="#interpreting-a-time-series-plot" class="">Interpreting a time-series plot</a></div>
+</aside>
+<main>
+  
+  <div class="quiz-tools"><button data-sol="open">Show all solutions</button><button data-sol="close">Hide all</button><button onclick="window.print()">Print</button></div>
+  <h1>Real Quiz 3 (solved) — 29 November 2026</h1>
+<p><strong>45 points · 60 minutes · Module 3 (3.1–3.5).</strong> The instructor&#39;s solution scheme, with the original plots. Every question is plot interpretation, and the rubrics show exactly how such answers are marked — the final&#39;s visualization section (syllabus §9) is &quot;Quiz 3 content&quot;.</p>
+<div class="pdf-links">
+<a href="pdfs/quizzes/Quiz-3-Solution.pdf">Quiz 3 solution scheme (PDF)</a>
+<a href="final-guide.html">Final exam guide</a>
+<a href="quiz3-guide.html">Quiz 3 guide</a>
+</div>
+
+<div class="callout exam"><div class="callout-title">Exam pattern: What the rubrics reward</div><ul>
+<li><strong>Name the feature and explain it.</strong> &quot;Skewed&quot; without a direction is partial credit; &quot;strong positive correlation&quot; alone gets at most 1 of 2 marks when the plot shows non-linearity.</li>
+<li><strong>Use the right graphical feature.</strong> Typical value → the median line. Variability of ordinary observations → box width (IQR) and whisker span, <strong>not</strong> the flagged points.</li>
+<li><strong>Outliers are flagged, not errors:</strong> reject deletion (0.5), explain flagging (0.75), recommend investigation (0.75).</li>
+<li><strong>Association is not causation:</strong> say so (1), then give an alternative explanation or the design needed (1).</li>
+<li>Exact numbers are not required; the comparison and the reasoning are.</li>
+</ul>
+</div>
+<h2 id="reading-a-histogram"><a class="anchor" href="#reading-a-histogram" aria-hidden="true">#</a>Reading a histogram</h2>
+<figure class="board"><img src="assets/quiz3/q3-p1a.jpg" alt="Histogram of delivery time for 180 online orders: main peak 25–40 minutes, second cluster near 50–55, a few at 85–95" loading="lazy"><figcaption>Figure 1 — delivery time for 180 online orders.</figcaption></figure>
+
+<section class="question"><div class="q-head">(a) [3 points] Describe TWO important characteristics of the distribution. Refer to shape, concentration, modality, gaps, tails or extreme observations.</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p>Any two: <strong>right-skewed</strong> — most orders are short, with a longer upper tail; the <strong>main concentration</strong> is about 25–40 minutes; a <strong>secondary concentration</strong> around 48–58 minutes suggests possible bimodality or heterogeneous subgroups; a few <strong>unusually long</strong> deliveries appear around 85–95 minutes.<br><em>Rubric:</em> first valid characteristic with explanation 1 · second distinct characteristic 1. The word &quot;bimodal&quot; is not required (&quot;there appears to be a second cluster&quot; is enough). &quot;Skewed&quot; without a direction is at most partial credit.</p>
+</div></details>
+</section>
+
+<section class="question"><div class="q-head">(b) [3 points] A student concludes: &quot;The orders form one approximately symmetric population.&quot; Does the graphical evidence support this?</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p><strong>No.</strong> The histogram is visibly <strong>asymmetric</strong> with a longer right tail, and the <strong>secondary concentration</strong> around 50–55 minutes suggests the observations may not come from one simple homogeneous symmetric distribution. The histogram does not establish the cause, but it is enough to reject the description.<br><em>Rubric:</em> rejects the statement 0.5 · right-skew/asymmetry 0.75 · secondary structure / heterogeneity 0.75.</p>
+</div></details>
+</section>
+
+<section class="question"><div class="q-head">(c) [3 points] The analyst redraws the histogram with only four very wide bins. Why could the interpretation change although the data are the same?</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p>A histogram&#39;s appearance depends on <strong>bin width and boundaries</strong>. Four wide bins aggregate many observations and could <strong>hide</strong> the secondary concentration, gaps or sparse regions, and the unusual long deliveries. The data are unchanged; only the graphical resolution has changed.<br><em>Rubric:</em> appearance depends on bin width/boundaries 1 · wide bins can conceal meaningful structure 1.</p>
+</div></details>
+</section>
+<h2 id="comparing-boxplots"><a class="anchor" href="#comparing-boxplots" aria-hidden="true">#</a>Comparing boxplots</h2>
+<figure class="board"><img src="assets/quiz3/q3-p2a.jpg" alt="Boxplots of customer waiting time for Branches A, B and C" loading="lazy"><figcaption>Figure 2 — customer waiting time by service branch.</figcaption></figure>
+
+<section class="question"><div class="q-head">(a) [3 points] Compare the typical waiting time across Branches A, B and C. Which has the highest typical waiting time?</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p><strong>Branch B</strong> has the highest <strong>median</strong> (about 10.5 minutes); A is intermediate (about 8); C is lowest (about 7). Exact values are not required — compare the median lines.<br><em>Rubric:</em> identifies Branch B 1 · correct relative comparison using the median 1.</p>
+</div></details>
+</section>
+
+<section class="question"><div class="q-head">(b) [3 points] Which branch has the greatest variability among its ordinary observations? What graphical feature did you use?</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p><strong>Branch B</strong> — its <strong>box (IQR) is widest</strong> and its whisker-to-whisker span is largest. Branch C has several distant points, but its box is narrow; <mark class="trap">extreme points are not the same as a large IQR for the bulk of the data</mark>.<br><em>Rubric:</em> Branch B 1 · justified with IQR/box width and/or whisker span 1. Choosing C only because of its distant points earns little or no credit.</p>
+</div></details>
+</section>
+
+<section class="question"><div class="q-head">(c) [3 points] A manager wants to delete all of Branch C&#39;s points beyond the upper whisker because &quot;boxplot outliers are errors&quot;. Evaluate.</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p><strong>No.</strong> A boxplot <strong>flags</strong> observations beyond a conventional boundary; they are not automatically errors. They may be genuine long waits, rare operational events, service disruptions or recording errors. Investigate them using context and provenance: correct or exclude confirmed errors; <strong>retain and document</strong> valid extremes.<br><em>Rubric:</em> rejects automatic deletion 0.5 · flagged ≠ proven errors 0.75 · recommends investigation 0.75.</p>
+</div></details>
+</section>
+<h2 id="interpreting-a-scatterplot"><a class="anchor" href="#interpreting-a-scatterplot" aria-hidden="true">#</a>Interpreting a scatterplot</h2>
+<figure class="board"><img src="assets/quiz3/q3-p3a.jpg" alt="Scatterplot of weekly study time and exam score, rising then flattening, with one low point at about 9 hours" loading="lazy"><figcaption>Figure 3 — weekly study time and exam score.</figcaption></figure>
+
+<section class="question"><div class="q-head">(a) [3 points] Describe the form and direction of the relationship. Is a straight-line description completely adequate?</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p><strong>Positive</strong> overall: more study time goes with higher scores. But <strong>not purely linear</strong>: scores rise steeply at low-to-moderate study times and then <strong>flatten / saturate</strong>, so a single straight line is incomplete.<br><em>Rubric:</em> positive association 1 · non-linearity / flattening / saturation 1. &quot;Strong positive correlation&quot; alone gets at most 1 mark.</p>
+</div></details>
+</section>
+
+<section class="question"><div class="q-head">(b) [3 points] Identify one observation that deserves further investigation and explain why.</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p>The point near <strong>9.2 hours and 38%</strong> lies far below the cloud at similar study times. It may be a genuine unusual case, a recording error, or an <strong>influential</strong> observation that can alter a fitted line or Pearson correlation.<br><em>Rubric:</em> identifies the low-score, high-study point 1 · explains why unusual/influential 1.</p>
+</div></details>
+</section>
+
+<section class="question"><div class="q-head">(c) [3 points] Someone reports only Pearson&#39;s r and says it completely describes the relationship. Why is the scatterplot still needed?</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p>Pearson&#39;s <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span></span></span></span> compresses the relationship into a single measure of <strong>linear</strong> association. The scatterplot shows extra structure — <strong>non-linearity/saturation</strong> and a conspicuous <strong>unusual point</strong> that may influence the coefficient — so even a correct <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span></span></span></span> does not completely describe the relationship.<br><em>Rubric:</em> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span></span></span></span> summarises linear association only 1 · names structure the coefficient misses 1.</p>
+</div></details>
+</section>
+<h2 id="reading-a-correlation-heatmap"><a class="anchor" href="#reading-a-correlation-heatmap" aria-hidden="true">#</a>Reading a correlation heatmap</h2>
+<figure class="board"><img src="assets/quiz3/q3-p4a.jpg" alt="Correlation heatmap of study time, attendance, sleep, stress and score" loading="lazy"><figcaption>Figure 4 — correlation heatmap for student variables.</figcaption></figure>
+
+<section class="question"><div class="q-head">(a) [3 points] Ignoring the diagonal, identify the strongest positive and strongest negative associations.</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p>Strongest positive: <strong>Study time–Score, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo>+</mo><mn>0.68</mn></mrow><annotation encoding="application/x-tex">r=+0.68</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord">0.68</span></span></span></span></strong>. Strongest negative: <strong>Sleep–Stress, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo>−</mo><mn>0.58</mn></mrow><annotation encoding="application/x-tex">r=-0.58</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.58</span></span></span></span></strong> (Stress–Score, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">-0.50</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.50</span></span></span></span>, is negative but not the strongest).<br><em>Rubric:</em> 1 mark each.</p>
+</div></details>
+</section>
+
+<section class="question"><div class="q-head">(b) [3 points] Which two predictors are most strongly associated with score, and what does this suggest for further EDA?</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p><strong>Study time (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.68</mn></mrow><annotation encoding="application/x-tex">0.68</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.68</span></span></span></span>) and Attendance (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.62</mn></mrow><annotation encoding="application/x-tex">0.62</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.62</span></span></span></span>).</strong> They deserve further exploration, and because they are themselves moderately correlated (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.55</mn></mrow><annotation encoding="application/x-tex">0.55</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.55</span></span></span></span>) they may carry <strong>overlapping information</strong>; scatterplots or a pair plot would show the form of these relationships and whether outliers or subgroups drive them.<br><em>Rubric:</em> identifies both 1 · sensible interpretation (further exploration and/or overlap) 1. The word &quot;multicollinearity&quot; is not required.</p>
+</div></details>
+</section>
+
+<section class="question"><div class="q-head">(c) [3 points] &quot;The positive correlation proves that more study time causes higher scores.&quot; Justified?</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p><strong>No.</strong> The heatmap shows <strong>association, not a causal effect</strong>. It could reflect confounders, subgroup differences, selection effects, reverse relationships, measurement issues or unobserved factors. A causal claim needs causal assumptions or an appropriate research design.<br><em>Rubric:</em> correlation ≠ causation 1 · valid alternative explanation or design needed 1.</p>
+</div></details>
+</section>
+<h2 id="interpreting-a-time-series-plot"><a class="anchor" href="#interpreting-a-time-series-plot" aria-hidden="true">#</a>Interpreting a time-series plot</h2>
+<figure class="board"><img src="assets/quiz3/q3-p5a.jpg" alt="Monthly website traffic over two years: upward trend, fluctuations, a sharp drop near month 20" loading="lazy"><figcaption>Figure 5 — monthly website traffic over two years.</figcaption></figure>
+
+<section class="question"><div class="q-head">(a) [3 points] Identify TWO forms of temporal structure.</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p>Any two: a long-term <strong>upward trend</strong>; <strong>recurring fluctuation</strong> around the trend (cyclical or seasonality-like); a sharp <strong>anomaly near month 20</strong>; a possible <strong>level/regime shift</strong> later in the series.<br><em>Rubric:</em> 1 mark each. With only two years, &quot;possible recurring/seasonal pattern&quot; is safer than claiming established seasonality.</p>
+</div></details>
+</section>
+
+<section class="question"><div class="q-head">(b) [3 points] Why is it important to examine the observations in temporal order to see the later change in level?</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p>Temporal order shows how values <strong>evolve</strong> and whether changes are gradual or abrupt; it reveals trends, regime shifts, adjacency and sequence. Without the order you could still describe the distribution, but the trend, transition points and temporal dependence would be lost.<br><em>Rubric:</em> order reveals evolution over time 1 · names a feature made visible (trend, shift, adjacency, sequence) 1.</p>
+</div></details>
+</section>
+
+<section class="question"><div class="q-head">(c) [3 points] A strong moving-average smoother makes the month-20 drop almost disappear. Is the smoothed graph enough?</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p><strong>No.</strong> Smoothing makes the broad trend easier to see, but <strong>excessive smoothing suppresses short-lived events and anomalies</strong> such as the month-20 drop. Keep the <strong>raw series</strong> alongside the smoothed one; they are complementary, not substitutes.<br><em>Rubric:</em> smoothed alone insufficient 0.5 · smoothing can hide anomalies/abrupt changes 1 · keep the raw series 0.5.</p>
+</div></details>
+</section>
+
+  <nav class="pagenav">
+    <a class="pv" href="final-mock-a.html">← Previous<b>★ Mock Final A</b></a>
+    <a class="nx" href="quiz3-guide.html">Next →<b>★ Quiz 3 guide</b></a>
+  </nav>
+  <div class="foot">AI 500 · Fall 2026 · study notes</div>
+</main>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="iconbtn lb-close" aria-label="Close">✕</button></div>
+<script src="assets/site.js" defer></script>
+</body></html>
