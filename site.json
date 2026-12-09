@@ -14,6 +14,46 @@
       "file": "start-here.md"
     },
     {
+      "section": "Final exam (Module 3)"
+    },
+    {
+      "id": "final-guide",
+      "title": "★ Final exam guide",
+      "file": "final/final-guide.md"
+    },
+    {
+      "id": "final-numericals",
+      "title": "★ Final numericals",
+      "file": "final/final-numericals.md"
+    },
+    {
+      "id": "final-code",
+      "title": "★ Code questions",
+      "file": "final/final-code.md"
+    },
+    {
+      "id": "final-mock-a",
+      "title": "★ Mock Final A",
+      "file": "final/final-mock-a.md"
+    },
+    {
+      "id": "m3c-notes",
+      "title": "Notes C — sampling, inference, testing"
+    },
+    {
+      "id": "m3-answers-3",
+      "title": "Back questions Q73–100"
+    },
+    {
+      "id": "m3-scenarios-2",
+      "title": "Scenarios S5 · Reflections R4–R5"
+    },
+    {
+      "id": "quiz3-solved",
+      "title": "★ Real Quiz 3 (solved)",
+      "file": "quizzes/quiz3-solved.md"
+    },
+    {
       "section": "Quiz 3 (28 Nov) — Module 3, §3.1–3.5"
     },
     {
@@ -184,6 +224,11 @@
           "file": "modules/m3b.md"
         },
         {
+          "id": "m3c-notes",
+          "title": "Notes C — sampling, inference, testing (3.6–3.12)",
+          "file": "modules/m3c.md"
+        },
+        {
           "id": "m3-answers-1",
           "title": "★ Back questions Q1–36"
         },
@@ -192,8 +237,18 @@
           "title": "★ Back questions Q37–72"
         },
         {
+          "id": "m3-answers-3",
+          "title": "★ Back questions Q73–100",
+          "file": "practice/m3-answers-3.md"
+        },
+        {
           "id": "m3-scenarios",
           "title": "★ Scenarios S1–S4 · Reflections R1–R3"
+        },
+        {
+          "id": "m3-scenarios-2",
+          "title": "★ Scenarios S5 · Reflections R4–R5",
+          "file": "practice/m3-scenarios-2.md"
         },
         {
           "id": "quiz3-numericals",

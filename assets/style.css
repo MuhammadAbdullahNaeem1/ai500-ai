@@ -370,3 +370,5 @@ mark.trap { background: var(--trap); color: var(--trap-ink); }
 .board { margin: 1.2rem 0; }
 .board img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .board figcaption { margin-top: .45rem; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.svgfig { margin: 1.2rem 0; }
+.svgfig svg { display: block; margin: 0 auto; }

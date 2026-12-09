@@ -7,6 +7,10 @@ Fall 2026 · LUMS · Dr. Hassan Mohy-ud-Din · study notes, practice answers and
 <a href="resources.html">All PDFs</a>
 </div>
 
+## 🎯 Up next: Final exam — Module 3
+
+**[★ Final exam guide](final-guide.html)** · **[Final numericals](final-numericals.html)** · **[Code questions](final-code.html)** · **[Mock Final A](final-mock-a.html)** · [Notes C (3.6–3.12)](m3c-notes.html) · [Back questions Q73–100](m3-answers-3.html) · [S5, R4, R5](m3-scenarios-2.html) · [Real Quiz 3 (solved)](quiz3-solved.html)
+
 ## 🎯 Up next: Quiz 3 — Saturday 28 November, in class
 
 **Module 3, sections 3.1–3.5:** EDA and the unit of analysis, the goals of EDA (distributions, relationships, anomalies, missingness, bias, subgroups), visualization, descriptive statistics and feature engineering. The announced questions are all judgement questions: choose a tool for a scenario, weigh a tool's advantages and limitations, analyse a plot, say whether one analysis is enough, and diagnose pathological visualizations.
