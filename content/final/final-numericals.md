@@ -75,14 +75,43 @@ Every calculation on the final-exam syllabus, worked step by step. **No formulas
 
 <figure class="svgfig"><svg viewBox="0 0 360 360" role="img" xmlns="http://www.w3.org/2000/svg" style="max-width:360px;width:100%;height:auto;color:var(--ink)"><title>ROC curve for the 12-patient example</title><line x1="52" y1="314" x2="346" y2="314" stroke="currentColor"/><line x1="52" y1="314" x2="52" y2="14" stroke="currentColor"/><line x1="52" y1="314" x2="52" y2="318" stroke="currentColor"/><text x="52" y="330" font-size="11" text-anchor="middle" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">0</text><line x1="110.80000000000001" y1="314" x2="110.80000000000001" y2="318" stroke="currentColor"/><text x="110.80000000000001" y="330" font-size="11" text-anchor="middle" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">0.2</text><line x1="169.60000000000002" y1="314" x2="169.60000000000002" y2="318" stroke="currentColor"/><text x="169.60000000000002" y="330" font-size="11" text-anchor="middle" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">0.4</text><line x1="228.4" y1="314" x2="228.4" y2="318" stroke="currentColor"/><text x="228.4" y="330" font-size="11" text-anchor="middle" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">0.6</text><line x1="287.20000000000005" y1="314" x2="287.20000000000005" y2="318" stroke="currentColor"/><text x="287.20000000000005" y="330" font-size="11" text-anchor="middle" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">0.8</text><line x1="346" y1="314" x2="346" y2="318" stroke="currentColor"/><text x="346" y="330" font-size="11" text-anchor="middle" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">1</text><line x1="48" y1="314" x2="52" y2="314" stroke="currentColor"/><text x="45" y="318" font-size="11" text-anchor="end" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">0</text><line x1="52" y1="314" x2="346" y2="314" stroke="currentColor" stroke-opacity="0.12"/><line x1="48" y1="254.0" x2="52" y2="254.0" stroke="currentColor"/><text x="45" y="258.0" font-size="11" text-anchor="end" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">0.2</text><line x1="52" y1="254.0" x2="346" y2="254.0" stroke="currentColor" stroke-opacity="0.12"/><line x1="48" y1="194.0" x2="52" y2="194.0" stroke="currentColor"/><text x="45" y="198.0" font-size="11" text-anchor="end" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">0.4</text><line x1="52" y1="194.0" x2="346" y2="194.0" stroke="currentColor" stroke-opacity="0.12"/><line x1="48" y1="134.0" x2="52" y2="134.0" stroke="currentColor"/><text x="45" y="138.0" font-size="11" text-anchor="end" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">0.6</text><line x1="52" y1="134.0" x2="346" y2="134.0" stroke="currentColor" stroke-opacity="0.12"/><line x1="48" y1="74.0" x2="52" y2="74.0" stroke="currentColor"/><text x="45" y="78.0" font-size="11" text-anchor="end" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">0.8</text><line x1="52" y1="74.0" x2="346" y2="74.0" stroke="currentColor" stroke-opacity="0.12"/><line x1="48" y1="14" x2="52" y2="14" stroke="currentColor"/><text x="45" y="18" font-size="11" text-anchor="end" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">1</text><line x1="52" y1="14" x2="346" y2="14" stroke="currentColor" stroke-opacity="0.12"/><text x="199.0" y="348" font-size="12" text-anchor="middle" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">False positive rate (1 − specificity)</text><text transform="translate(14,164.0) rotate(-90)" font-size="12" text-anchor="middle" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">True positive rate (sensitivity)</text><line x1="52" y1="314" x2="346" y2="14" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity="0.5"/><path d="M52.0,314.0 L52.0,264.0 L101.0,164.0 L150.0,114.0 L248.0,64.0 L297.0,14.0 L346.0,14.0" fill="none" stroke-width="2.4" style="stroke:var(--accent)"/><circle cx="52.0" cy="314.0" r="3.6" style="fill:var(--accent)"/><circle cx="52.0" cy="264.0" r="3.6" style="fill:var(--accent)"/><circle cx="101.0" cy="164.0" r="3.6" style="fill:var(--accent)"/><circle cx="150.0" cy="114.0" r="3.6" style="fill:var(--accent)"/><circle cx="248.0" cy="64.0" r="3.6" style="fill:var(--accent)"/><circle cx="297.0" cy="14.0" r="3.6" style="fill:var(--accent)"/><circle cx="346.0" cy="14.0" r="3.6" style="fill:var(--accent)"/><text x="58.0" y="258.0" font-size="10.5" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">τ=0.9</text><text x="107.0" y="158.0" font-size="10.5" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">τ=0.7</text><text x="156.0" y="108.0" font-size="10.5" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">τ=0.5</text><text x="254.0" y="58.0" font-size="10.5" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">τ=0.3</text><text x="303.0" y="8.0" font-size="10.5" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">τ=0.1</text></svg></figure>
 
-**Step 3 — Area by trapezoids** (each strip: width × average height):
+**Step 3 — Area by trapezoids.** Cut the area under the curve into vertical **strips**, one between each pair of neighbouring points. Each strip has a flat bottom, two vertical sides of heights $y_1$ and $y_2$ (the TPRs) and a slanted top, so it is a **trapezoid**:
 $$
-\begin{aligned}
-\text{AUC}&=(0.167-0)\tfrac{0.167+0.5}{2}+(0.333-0.167)\tfrac{0.5+0.667}{2}+(0.667-0.333)\tfrac{0.667+0.833}{2}\\
-&\quad+(0.833-0.667)\tfrac{0.833+1}{2}+(1-0.833)\tfrac{1+1}{2}\approx0.72
-\end{aligned}
+\text{strip area}=\underbrace{(x_2-x_1)}_{\text{width (change in FPR)}}\times\underbrace{\frac{y_1+y_2}{2}}_{\text{average height (TPR)}}
 $$
-(The strip from FPR 0 to 0 has zero width.) With **every** threshold the exact AUROC is 0.78; a few thresholds give a slightly lower approximation.
+
+| strip | from → to | width | average height | area |
+|---|---|---|---|---|
+| 1 | (0, 0) → (0, 0.167) | 0 | — | 0 (vertical jump) |
+| 2 | (0, 0.167) → (0.167, 0.5) | 0.167 | $(0.167+0.5)/2=0.333$ | 0.056 |
+| 3 | (0.167, 0.5) → (0.333, 0.667) | 0.167 | $(0.5+0.667)/2=0.583$ | 0.097 |
+| 4 | (0.333, 0.667) → (0.667, 0.833) | 0.333 | $(0.667+0.833)/2=0.75$ | 0.250 |
+| 5 | (0.667, 0.833) → (0.833, 1) | 0.167 | $(0.833+1)/2=0.917$ | 0.153 |
+| 6 | (0.833, 1) → (1, 1) | 0.167 | $(1+1)/2=1$ | 0.167 |
+| | | **sum = 1** | | **0.72** |
+
+**Calculator shortcut:** with 6 negatives every FPR is a multiple of $\tfrac16$, so
+$$
+\text{AUC}=\frac{1}{6}\cdot\frac{1+3}{12}+\frac16\cdot\frac{3+4}{12}+\frac26\cdot\frac{4+5}{12}+\frac16\cdot\frac{5+6}{12}+\frac16\cdot\frac{6+6}{12}=\frac{52}{72}\approx0.722
+$$
+**Checks:** the widths add to 1; the answer lies between 0 and 1; a curve above the diagonal gives more than 0.5.
+
+**Step 4 — The exact AUROC (0.78) by counting pairs.** AUROC is the probability that a randomly chosen **positive** case scores higher than a randomly chosen **negative** case. With 6 positives and 6 negatives there are $6\times6=36$ pairs; count the pairs the positive wins (a tie counts ½).
+
+| positive score | negatives it beats (0.80, 0.55, 0.40, 0.30, 0.15, 0.05) | wins |
+|---|---|---|
+| 0.95 | all six | 6 |
+| 0.85 | all six | 6 |
+| 0.70 | 0.55, 0.40, 0.30, 0.15, 0.05 | 5 |
+| 0.65 | 0.55, 0.40, 0.30, 0.15, 0.05 | 5 |
+| 0.45 | 0.40, 0.30, 0.15, 0.05 | 4 |
+| 0.25 | 0.15, 0.05 | 2 |
+| | **total** | **28** |
+
+$$
+\text{AUROC}=\frac{28}{36}\approx0.78
+$$
+This equals the trapezoid area when **every** score is used as a threshold. ==With only a few thresholds, the curve skips corners and the trapezoids slightly underestimate the area== (0.72 here). In the exam, use the thresholds you are given.
 
 **Interpretation.** AUROC ≈ 0.72–0.78: moderate **discrimination** — a randomly chosen patient with the disease gets a higher score than a randomly chosen healthy one about three times in four.
 :::
