@@ -18,8 +18,9 @@
 | 2 | confusion matrix, TP/FP/TN/FN, TPR, FPR, sensitivity, specificity, precision, recall, F1 — **with definitions** | **no** | [Final numericals §1](final-numericals.html#1-confusion-matrix-from-data) · [Quiz 2 numericals](quiz2-numericals.html) |
 | 3 | plot a ROC from a probability table; analyse ROC curves; AUROC | no | [Final numericals §2–3](final-numericals.html#2-roc-curve-from-a-probability-table) |
 | 4 | Platt scaling; Cohen's κ | **yes** — know how to use them | [Final numericals §4](final-numericals.html#4-platt-scaling-formula-given) |
-| 5 | mean, median, variance, SD, **SE**, percentiles, Q1–Q3, IQR | **no** | [Final numericals §7](final-numericals.html#6-descriptive-statistics-no-formulas-given) · [Quiz 3 numericals](quiz3-numericals.html) |
+| 5 | mean, median, variance, SD, **SE**, percentiles, Q1–Q3, IQR | **no** | [Final numericals §6](final-numericals.html#6-descriptive-statistics-no-formulas-given) · [Quiz 3 numericals](quiz3-numericals.html) |
 | 6 | write the CI expression; place the critical value; leave $t^*$ | — | [Final numericals §7](final-numericals.html#7-confidence-interval-expression-leave) · [Notes C §3.7](m3c-notes.html#3-7-confidence-intervals) |
+| 6b | **bootstrap confidence intervals** (percentile method) — announced in class as included | — | [Final numericals §7.1](final-numericals.html#7-1-bootstrap-confidence-interval-percentile-method) · [Notes C §3.7.5](m3c-notes.html#3-7-5-bootstrap-confidence-intervals) · Q86–87 |
 | 7 | $H_0$/$H_1$ with reasoning; define and interpret $p$; reject / fail to reject; conclusion; Type I/II; **Type I from a confusion matrix**; power | — | [Final numericals §8–9](final-numericals.html#8-hypotheses-p-values-and-the-conclusion) · [Notes C §3.8](m3c-notes.html#3-8-hypothesis-testing) |
 | 8 | FDR with 10 hypotheses; Bonferroni | only the basic FDR rule | [Final numericals §10](final-numericals.html#10-multiple-testing-bonferroni-and-fdr) |
 | 9 | pair plots, boxplots, other plots; which plots for a scenario; hypotheses from summaries (**Quiz 3 content**) | — | [Real Quiz 3](quiz3-solved.html) · [Quiz 3 guide](quiz3-guide.html) · [Quick mocks](quiz3-quick-mocks.html) |
@@ -41,6 +42,7 @@
 | quartile position (Type 7) | $1+(n-1)p$, then interpolate |
 | IQR, fences | $Q_3-Q_1$; $Q_1-1.5\,\text{IQR}$, $Q_3+1.5\,\text{IQR}$ |
 | CI for a mean | $\bar x\pm t^*_{1-\alpha/2,n-1}\,s/\sqrt n$ |
+| bootstrap percentile CI | resample with replacement $B$ times, compute the statistic, sort, take the $\alpha/2$ and $1-\alpha/2$ quantiles |
 | Type I / II from a confusion matrix ($H_0$ = no condition) | $\alpha\approx FP/(FP+TN)$; $\beta\approx FN/(FN+TP)$; power $=1-\beta$ |
 | Bonferroni | reject if $p\le\alpha/m$ |
 | BH procedure steps | sort; **largest** $k$ with $p_{(k)}\le\frac kmq$; reject $1..k$ |

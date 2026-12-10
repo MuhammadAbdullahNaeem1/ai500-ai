@@ -180,6 +180,57 @@ $$
 Leave $t^*$ unevaluated if told to. **Notes Q84** (normal critical value given): $72\pm1.96\times\frac{15}{\sqrt{100}}=72\pm2.94=[69.06,\ 74.94]$.
 :::
 
+## 7.1 Bootstrap confidence interval (percentile method)
+
+**Idea:** we have one sample but want to know how much a statistic (mean, median…) would vary across samples. Resample the data **with replacement**, recompute the statistic each time, and use the spread of those values.
+
+**Steps** (notes §3.7.5):
+1. Draw a bootstrap sample of size $n$ **with replacement** from the data (some values repeat, some are left out).
+2. Compute the statistic, $\hat\theta^{*(b)}$.
+3. Repeat $B$ times; **sort** the $B$ values.
+4. Percentile interval: $\big[Q_{\alpha/2}(\hat\theta^*),\ Q_{1-\alpha/2}(\hat\theta^*)\big]$ — for 95%, the 2.5th and 97.5th percentiles.
+5. (Optional) **bootstrap SE** = the standard deviation of the $B$ values.
+
+:::example Bootstrap CI for the median recovery time
+**Question.** Recovery times (days) for 6 patients: $4,6,7,9,12,20$. Ten bootstrap samples were drawn with replacement (below). Compute each sample's median and mean, the 95% percentile bootstrap CI for the median, and the bootstrap SE of the mean.
+
+**Step 1 — The original statistics.** Sorted data $4,6,7,9,12,20$: median $=(7+9)/2=8$; mean $=58/6=9.67$.
+
+**Step 2 — Statistic for each bootstrap sample** (sort each sample, median = average of the 3rd and 4th values).
+
+| $b$ | bootstrap sample (size 6, with replacement) | sorted | median | mean |
+|---|---|---|---|---|
+| 1 | 9, 12, 9, 9, 12, 12 | 9, 9, 9, 12, 12, 12 | 10.5 | 10.50 |
+| 2 | 6, 6, 12, 9, 20, 12 | 6, 6, 9, 12, 12, 20 | 10.5 | 10.83 |
+| 3 | 6, 4, 9, 7, 6, 4 | 4, 4, 6, 6, 7, 9 | 6.0 | 6.00 |
+| 4 | 12, 20, 20, 4, 12, 9 | 4, 9, 12, 12, 20, 20 | 12.0 | 12.83 |
+| 5 | 9, 20, 20, 12, 20, 6 | 6, 9, 12, 20, 20, 20 | 16.0 | 14.50 |
+| 6 | 12, 4, 12, 4, 4, 4 | 4, 4, 4, 4, 12, 12 | 4.0 | 6.67 |
+| 7 | 6, 6, 12, 4, 9, 7 | 4, 6, 6, 7, 9, 12 | 6.5 | 7.33 |
+| 8 | 9, 12, 6, 12, 6, 20 | 6, 6, 9, 12, 12, 20 | 10.5 | 10.83 |
+| 9 | 7, 9, 4, 20, 4, 9 | 4, 4, 7, 9, 9, 20 | 8.0 | 8.83 |
+| 10 | 20, 7, 9, 12, 4, 20 | 4, 7, 9, 12, 20, 20 | 10.5 | 12.00 |
+
+**Step 3 — Sort the 10 bootstrap medians.** $4.0,\ 6.0,\ 6.5,\ 8.0,\ 10.5,\ 10.5,\ 10.5,\ 10.5,\ 12.0,\ 16.0$.
+
+**Step 4 — Percentiles (Type 7, $B=10$).**
+- 2.5th percentile: position $1+9(0.025)=1.225$ → $4.0+0.225(6.0-4.0)=4.45$.
+- 97.5th percentile: position $1+9(0.975)=9.775$ → $12.0+0.775(16.0-12.0)=15.1$.
+
+**95% percentile bootstrap CI for the median: $[4.45,\ 15.1]$ days.**
+
+**Step 5 — Bootstrap SE of the mean.** The 10 bootstrap means have SD $\approx2.78$ (compare the formula $s/\sqrt n=2.35$).
+
+**Interpretation.** The interval is wide because $n=6$ and $B=10$; in practice $B$ is 1,000 or more. ==The bootstrap quantifies sampling uncertainty from the data; it cannot remove bias.== If records were clustered (several per patient), resample **patients**, not records.
+:::
+
+:::warn Common mistakes
+- Resampling **without** replacement (you just get the original data back, reordered).
+- Forgetting to **sort** the bootstrap statistics before taking percentiles.
+- Using the wrong tails: 95% needs the 2.5th and 97.5th percentiles, 90% the 5th and 95th.
+- Resampling individual rows when observations are dependent (patients, schools, time series — use the right unit or a block bootstrap).
+:::
+
 ## 8. Hypotheses, p-values and the conclusion
 
 **Template:** "$H_0$: [no effect / no difference / parameter equals reference]; $H_1$: [difference, or a stated direction]." Reasoning: $H_0$ is the **reference condition** we test against; the direction goes in $H_1$ only if fixed in advance.
@@ -270,5 +321,11 @@ $P_o=(52+28)/100=0.80$. A yes $=0.60$, B yes $=0.64$. $P_e=0.6(0.64)+0.4(0.36)=0
 :::question P5. Platt with A = −1.2, B = 0.3. Find P for scores 2.5, 0 and −1.5.
 :::solution Answer
 $s=2.5$: $As+B=-2.7$, $P=1/(1+e^{-2.7})=0.937$. $s=0$: $0.3$, $P=1/(1+1.350)=0.426$. $s=-1.5$: $2.1$, $P=1/(1+8.166)=0.109$.
+:::
+:::
+
+:::question P6. Bootstrap medians from B = 10 resamples: 12, 9, 15, 11, 10, 14, 9, 13, 11, 18. Give the 90% percentile bootstrap CI for the median (Type 7).
+:::solution Answer
+Sorted: 9, 9, 10, 11, 11, 12, 13, 14, 15, 18. 5th percentile: position $1+9(0.05)=1.45$ → $9+0.45(9-9)=9$. 95th percentile: position $1+9(0.95)=9.55$ → $15+0.55(18-15)=16.65$. **90% CI: [9, 16.65].**
 :::
 :::
