@@ -7,6 +7,7 @@ Every file from the course folder (except duplicates in the assignment "Garbage"
 - [Module 1 notes — The AI/Data Science Landscape and Problem Framing](pdfs/notes/Module-1-Notes.pdf) (170 pages)
 - [Module 2 notes — Data Collection, Curation, Cleaning, Governance, and Ethics](pdfs/notes/Module-2-Notes.pdf) (145 pages; practice questions pp. 130–145)
 - [Module 3 notes — EDA, Feature Engineering, and Statistical Thinking](pdfs/notes/Module-3-Notes.pdf) (222 pages; practice questions from p. 203) · [Notes A](m3a-notes.html) · [Notes B](m3b-notes.html) · [chapter map](m3-notes.html)
+- [Module 4 notes — not on the final](pdfs/notes/Module-4-Notes.pdf)
 - [Course outline / syllabus 2026](pdfs/course/Syllabus-AI500-2026.pdf)
 - [Computational tutorial 2026](pdfs/tutorials/Computational-Tutorial-2026.pdf) and its [scripts](assignments.html#computational-training-module-2-in-code)
 

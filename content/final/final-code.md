@@ -6,6 +6,10 @@ Syllabus §10: read a short snippet, say what it does, check the **order of oper
 <a href="final-guide.html">Final exam guide</a>
 <a href="assignments.html#computational-training-module-2-in-code">Computational tutorial scripts</a>
 <a href="m2b-notes.html">M2 Notes B (leakage)</a>
+<a href="files/model-training/main.py">Course code: main.py</a>
+<a href="files/model-training/data.py">data.py</a>
+<a href="files/model-training/model.py">model.py</a>
+<a href="files/model-training/evaluation.py">evaluation.py</a>
 </div>
 
 :::exam How to answer a code question

@@ -10,6 +10,7 @@
 <a href="m3c-notes.html">M3 Notes C (3.6–3.12)</a>
 <a href="m3-answers-3.html">Back questions Q73–100</a>
 <a href="quiz3-solved.html">Real Quiz 3 (solved)</a>
+<a href="mid-solved.html">Real Midterm (solved)</a>
 </div>
 
 ## 1. Syllabus map
@@ -22,6 +23,7 @@
 | 5 | mean, median, variance, SD, **SE**, percentiles, Q1–Q3, IQR | **no** | [Final numericals §6](final-numericals.html#6-descriptive-statistics-no-formulas-given) · [Quiz 3 numericals](quiz3-numericals.html) |
 | 6 | write the CI expression; place the critical value; leave $t^*$ | — | [Final numericals §7](final-numericals.html#7-confidence-interval-expression-leave) · [Notes C §3.7](m3c-notes.html#3-7-confidence-intervals) |
 | 6b | **bootstrap confidence intervals** (percentile method) — announced in class as included | — | [Final numericals §7.1](final-numericals.html#7-1-bootstrap-confidence-interval-percentile-method) · [Notes C §3.7.5](m3c-notes.html#3-7-5-bootstrap-confidence-intervals) · Q86–87 |
+| 7b | effect sizes: mean difference, $d$, risk difference, risk ratio, odds ratio | — | [Final numericals §8.2](final-numericals.html#8-2-effect-size-calculations-3-9-2) |
 | 7 | $H_0$/$H_1$ with reasoning; define and interpret $p$; reject / fail to reject; conclusion; Type I/II; **Type I from a confusion matrix**; power | — | [Final numericals §8–9](final-numericals.html#8-hypotheses-p-values-and-the-conclusion) · [Notes C §3.8](m3c-notes.html#3-8-hypothesis-testing) |
 | 8 | FDR with 10 hypotheses; Bonferroni | only the basic FDR rule | [Final numericals §10](final-numericals.html#10-multiple-testing-bonferroni-and-fdr) |
 | 9 | pair plots, boxplots, other plots; which plots for a scenario; hypotheses from summaries (**Quiz 3 content**) | — | [Real Quiz 3](quiz3-solved.html) · [Quiz 3 guide](quiz3-guide.html) · [Quick mocks](quiz3-quick-mocks.html) |

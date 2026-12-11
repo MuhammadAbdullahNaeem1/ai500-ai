@@ -209,3 +209,34 @@ Report performance on held-out farms and seasons with CIs, effect sizes for key 
 Agree a **pre-analysis plan** (outcome, units, exclusion rules, primary metric); a common **data dictionary**; a shared, untouched test set and evaluation procedure; documented analytical choices; a joint sensitivity (multiverse) analysis; and **independent confirmation** on new seasons. Never choose the analysis simply because it reported the highest accuracy.
 :::
 :::
+
+## R1–R3 · Remaining parts: evaluation, uncertainty and deployment
+
+The EDA parts of R1–R3 are answered on the [first scenarios page](m3-scenarios.html). These are the parts that use §3.6–3.10.
+
+:::question R1 (evaluation, dashboard, decision). Why can a random split of hourly readings mislead? Redesign the dashboard, and define a decision criterion for alerts.
+:::solution Answer
+- **Evaluation:** neighbouring hours are strongly dependent, so a random split puts near-copies in training and test (temporal leakage) and overstates performance. Split **chronologically** (train earlier, test later), hold out **whole stations** for unseen-station deployment, and block-bootstrap by time for uncertainty.
+- **Dashboard:** median and upper percentiles by neighbourhood (not only the citywide mean), time-series with raw and smoothed lines, honest axes (no 3-D, no truncation), disclosed missing periods, uncertainty bands, and extreme episodes shown, not averaged away.
+- **Decision:** threshold by the costs of a **missed hazardous episode** (health harm) vs a **false alarm** (lost trust, disruption); calibrated probabilities; staged warnings; monitoring of false-alarm and miss rates by area.
+:::
+:::
+
+:::question R2 (units, evaluation, uncertainty, rural recall, deployment). Define the statistical units, design patient- and hospital-level evaluation with CIs and bootstrap, interpret poorer rural recall, and decide deployment.
+:::solution Answer
+- **Units:** observation = an admission/record; prediction = a patient at a time point (deterioration in 12 h); sampling = hospital; evaluation = admission or patient within held-out hospitals. Repeated admissions are **correlated**: SEs too small if treated as independent; split **by patient**.
+- **Evaluation:** patient-grouped splits plus **leave-one-hospital-out**; subgroup recall, precision and calibration by hospital, age, rural/urban; 95% CIs by **bootstrap resampling patients (or hospitals)**, not records.
+- **Leakage:** medication orders placed **after** deterioration (temporal/target leakage); imputation and scaling fitted on the full data (contamination) — fit inside the pipeline on training data.
+- **Rural recall:** check population differences, measurement practices, missing labs, prevalence and sample size (wide CIs?) before blaming the model; compare calibration and feature distributions.
+- **Deployment:** restrict to settings where validated performance and CIs are acceptable; collect more rural data; prospective silent trial; report subgroup limitations to clinicians.
+:::
+:::
+
+:::question R3 (accuracy, evaluation, asymmetric errors, monitoring). Critique 99.6% accuracy with 0.4% fraud, design the split, set the threshold, and plan monitoring.
+:::solution Answer
+- **Accuracy:** labelling every transaction legitimate already gives **99.6%** while catching no fraud. Use recall, precision, **PR-AUC**, cost-weighted loss, and recall at a fixed alert budget.
+- **Split:** **chronological** (train past, test future months) for new transactions; additionally hold out **unseen customers** to test generalisation to new accounts; rolling features use only past transactions; merchant fraud rates computed out-of-fold on training data.
+- **Asymmetric errors:** a missed fraud costs money; a false block costs customer goodwill and manual review time. Choose the threshold by expected cost and investigator capacity, not 0.5.
+- **Monitoring:** drift in fraud patterns, merchant mix, volumes; calibration and recall over time; feature availability — fall back to rules or human review if key features become unavailable.
+:::
+:::

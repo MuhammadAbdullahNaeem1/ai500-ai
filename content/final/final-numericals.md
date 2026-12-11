@@ -575,6 +575,34 @@ Real email to spam = rejecting a true $H_0$ = **Type I**. Spam in the inbox = fa
 :::
 :::
 
+## 8.2 Effect size calculations (§3.9.2)
+
+Effect sizes say **how large** a difference or association is; a $p$-value does not. Notes' worked numbers:
+
+:::example ES-1. Mean difference and standardized mean difference
+**Question.** Mean recovery is 8 days with a new treatment ($n_1=20$, $s_1=4$) and 10 days with the old ($n_2=30$, $s_2=5$). Find the mean difference, the pooled SD and $d$.
+
+- Mean difference: $\Delta=\bar x_1-\bar x_2=8-10=-2$ days (the new group recovers 2 days sooner).
+- Pooled SD: $s_{\text{pooled}}=\sqrt{\dfrac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}}=\sqrt{\dfrac{19(16)+29(25)}{48}}=\sqrt{\dfrac{304+725}{48}}=\sqrt{21.44}\approx4.63$.
+- Standardized: $d=\dfrac{-2}{4.63}\approx-0.43$ — the difference is about 0.43 within-group SDs.
+:::
+
+:::example ES-2. Risk difference, risk ratio and odds ratio
+**Question.** An adverse event occurs in 8% of a treatment group and 12% of a comparison group. Compute RD, RR and OR.
+
+- **Risk difference:** $0.08-0.12=-0.04$ → an **absolute** risk reduction of 4 percentage points.
+- **Risk ratio:** $0.08/0.12\approx0.67$ → the treatment group's risk is about two-thirds of the comparison group's.
+- **Odds ratio:** odds $=p/(1-p)$: $0.08/0.92=0.0870$ and $0.12/0.88=0.1364$; $\text{OR}=0.0870/0.1364\approx0.64$.
+
+The OR is close to the RR when the outcome is rare; report the absolute RD too, because "33% lower risk" sounds bigger than "4 points".
+:::
+
+:::question ES-P1. Conversion is 12% with a new system and 10% with the old (S5). Give RD, RR and OR.
+:::solution Answer
+RD $=0.02$ (2 points); RR $=1.2$ (20% relative increase); OR $=\dfrac{0.12/0.88}{0.10/0.90}=\dfrac{0.1364}{0.1111}\approx1.23$.
+:::
+:::
+
 ## 9. Type I error from a confusion matrix
 
 Treat each case as a test of $H_0$: "no disease". Then **rejecting $H_0$ = predicting disease**.
