@@ -263,6 +263,59 @@ This equals the trapezoid area when **every** score is used as a threshold. ==Wi
 
 **Crossing curves:** P is better at low FPR (high-specificity screening, few false alarms tolerated); Q is better at high sensitivity. Equal or similar AUCs can hide this, so ==choose by the operating region that matters, not only by AUROC==. AUROC measures ranking only, not calibration.
 
+## 3.1 ROC question types
+
+:::exam The facts behind ROC questions
+- A ROC point is $(\text{FPR},\ \text{TPR})$ for **one** threshold. Multiply back: $TP=\text{TPR}\times P$, $FP=\text{FPR}\times N$.
+- ROC uses rates **within rows**, so it does **not** change with prevalence — but precision, alarm volume and accuracy do.
+- AUROC = probability a random positive outscores a random negative. 1 perfect, 0.5 chance, below 0.5 scores reversed.
+- The threshold chooses the **point**; it never changes the **curve** or the AUROC.
+:::
+
+:::example ROC-1. From a ROC point back to counts
+**Question.** At threshold τ, a model sits at (FPR 0.2, TPR 0.8). The test set has 50 positives and 200 negatives. Give TP, FN, FP, TN, precision and accuracy.
+
+$TP=0.8\times50=40$, $FN=10$; $FP=0.2\times200=40$, $TN=160$. Precision $=40/80=0.5$; accuracy $=200/250=0.80$. Half the alarms are false although the point looks good on the ROC plot — because negatives outnumber positives 4 to 1.
+:::
+
+:::example ROC-2. Choose a threshold under a constraint
+**Question.** A clinic has 100 sick and 900 healthy patients a day and can review at most **120 alarms per day**. Which threshold should it use, and what are recall and precision?
+
+| τ | FPR | TPR | alarms $=100\,\text{TPR}+900\,\text{FPR}$ | fits? |
+|---|---|---|---|---|
+| 0.8 | 0.02 | 0.40 | $40+18=58$ | yes |
+| 0.6 | 0.05 | 0.65 | $65+45=110$ | **yes** |
+| 0.4 | 0.12 | 0.85 | $85+108=193$ | no |
+| 0.2 | 0.30 | 0.95 | $95+270=365$ | no |
+
+Choose **τ = 0.6**: the lowest threshold within capacity, so the highest recall (0.65). Precision $=65/110=0.59$. ==The best threshold comes from costs and capacity, not from the ROC curve alone.==
+:::
+
+:::example ROC-3. "FPR must stay at or below 10%"
+**Question.** For the 12-patient example, which listed threshold gives the highest TPR with FPR ≤ 0.10?
+Points: τ 0.9 → (0, 0.167); τ 0.7 → (0.167, 0.5). Only τ = 0.9 keeps FPR ≤ 0.10, giving TPR 0.167. Loosening the constraint to FPR ≤ 0.2 allows τ = 0.7 and TPR 0.5.
+:::
+
+:::example ROC-4. Quick-fire interpretations
+- **AUROC 0.5:** the curve lies on the diagonal — no better than random ranking.
+- **AUROC 0.3:** worse than chance; reversing the scores gives 0.7. Check for a flipped label or sign.
+- **AUROC 0.95 but badly calibrated:** ranking is excellent, but the probabilities cannot be read as risks; recalibrate (Platt).
+- **Two curves cross:** neither model dominates; pick by the region that matters (low FPR for screening with few false alarms allowed, high TPR when misses are costly).
+- **Same AUROC, different prevalence:** the curve is the same, but precision falls as the condition becomes rarer.
+:::
+
+:::question ROC-P1. At (FPR 0.1, TPR 0.7) with 30 positives and 270 negatives: TP, FP, precision?
+:::solution Answer
+$TP=21$, $FP=27$, precision $=21/48=0.44$.
+:::
+:::
+
+:::question ROC-P2. True or false: lowering the threshold increases the AUROC.
+:::solution Answer
+**False.** It moves the operating point up and right along the same curve; the AUROC is unchanged.
+:::
+:::
+
 ## 4. Platt scaling (formula given)
 
 $$
@@ -320,6 +373,34 @@ $$
 **Step 6 — IQR and fences.** IQR $=17.5-13.25=4.25$; fences $13.25-6.375=6.875$ and $17.5+6.375=23.875$. **25 is flagged.** The upper whisker ends at the largest value inside the fence, 20.
 
 <figure class="svgfig"><svg viewBox="0 0 260 300" role="img" xmlns="http://www.w3.org/2000/svg" style="max-width:260px;width:100%;height:auto;color:var(--ink)"><title>Boxplot of the 10 recovery times</title><line x1="56" y1="256" x2="246" y2="256" stroke="currentColor"/><line x1="56" y1="256" x2="56" y2="14" stroke="currentColor"/><line x1="52" y1="256.0" x2="56" y2="256.0" stroke="currentColor"/><text x="49" y="260.0" font-size="11" text-anchor="end" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">8</text><line x1="56" y1="256.0" x2="246" y2="256.0" stroke="currentColor" stroke-opacity="0.12"/><line x1="52" y1="207.6" x2="56" y2="207.6" stroke="currentColor"/><text x="49" y="211.6" font-size="11" text-anchor="end" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">12</text><line x1="56" y1="207.6" x2="246" y2="207.6" stroke="currentColor" stroke-opacity="0.12"/><line x1="52" y1="159.2" x2="56" y2="159.2" stroke="currentColor"/><text x="49" y="163.2" font-size="11" text-anchor="end" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">16</text><line x1="56" y1="159.2" x2="246" y2="159.2" stroke="currentColor" stroke-opacity="0.12"/><line x1="52" y1="110.80000000000001" x2="56" y2="110.80000000000001" stroke="currentColor"/><text x="49" y="114.80000000000001" font-size="11" text-anchor="end" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">20</text><line x1="56" y1="110.80000000000001" x2="246" y2="110.80000000000001" stroke="currentColor" stroke-opacity="0.12"/><line x1="52" y1="62.400000000000006" x2="56" y2="62.400000000000006" stroke="currentColor"/><text x="49" y="66.4" font-size="11" text-anchor="end" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">24</text><line x1="56" y1="62.400000000000006" x2="246" y2="62.400000000000006" stroke="currentColor" stroke-opacity="0.12"/><line x1="52" y1="14.0" x2="56" y2="14.0" stroke="currentColor"/><text x="49" y="18.0" font-size="11" text-anchor="end" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">28</text><line x1="56" y1="14.0" x2="246" y2="14.0" stroke="currentColor" stroke-opacity="0.12"/><text x="151.0" y="290" font-size="12" text-anchor="middle" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif"></text><text transform="translate(18,135.0) rotate(-90)" font-size="12" text-anchor="middle" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">Days</text><line x1="151.0" y1="219.7" x2="151.0" y2="192.475" stroke="currentColor"/><line x1="151.0" y1="141.05" x2="151.0" y2="110.80000000000001" stroke="currentColor"/><line x1="133.5" y1="219.7" x2="168.5" y2="219.7" stroke="currentColor"/><line x1="133.5" y1="110.80000000000001" x2="168.5" y2="110.80000000000001" stroke="currentColor"/><rect x="116.0" y="141.05" width="70" height="51.42499999999998" fill="currentColor" fill-opacity="0.08" stroke="currentColor"/><line x1="116.0" y1="165.25" x2="186.0" y2="165.25" stroke-width="2.6" style="stroke:var(--accent)"/><circle cx="151.0" cy="50.30000000000001" r="3.4" fill="none" stroke="currentColor"/><text x="151.0" y="274" font-size="12" text-anchor="middle" fill="currentColor" font-family="ui-sans-serif,system-ui,sans-serif">Recovery days</text></svg></figure>
+:::
+
+## 6.1 Descriptive statistics: "what if" questions
+
+| change to the data | mean | median | SD / variance | IQR |
+|---|---|---|---|---|
+| add a constant $c$ to every value | $+c$ | $+c$ | **unchanged** | unchanged |
+| multiply every value by $k>0$ | $\times k$ | $\times k$ | SD $\times k$, variance $\times k^2$ | $\times k$ |
+| replace the largest value with a huge one | rises a lot | unchanged | rises a lot | usually unchanged |
+| add values equal to the mean | unchanged | may move | SD shrinks | may change |
+
+:::example D-1. The effect of one extreme value
+**Question.** Data $2,4,6,8,10$. Find the mean, median, SD and IQR (Type 7). Then replace 10 with 100 and recompute.
+
+**Original.** Mean $=30/5=6$; median $=6$; squared deviations $16,4,0,4,16$, sum $40$, $s^2=40/4=10$, $s=3.16$; $Q_1$ position $2$ → 4, $Q_3$ position $4$ → 8, IQR $=4$.
+**With 100.** Mean $=120/5=24$; median $=6$; deviations from 24: $-22,-20,-18,-16,76$, squares sum $7240$, $s^2=1810$, $s=42.5$; $Q_1=4$, $Q_3=8$, IQR $=4$.
+
+The mean quadruples and the SD grows thirteen-fold, while the **median and IQR do not move**: ==they are resistant to extreme values==.
+:::
+
+:::example D-2. Rescaling
+**Question.** The same data in grams ($\times1000$) and shifted by $+5$. What happens?
+$\times1000$: mean 6000, SD 3162, IQR 4000. $+5$: mean 11, median 11, **SD still 3.16**, IQR still 4. Shifting moves the centre, not the spread.
+:::
+
+:::example D-3. SE versus SD as $n$ changes
+**Question.** $s=12$. Find the SE for $n=36$ and $n=144$.
+$12/\sqrt{36}=2$; $12/\sqrt{144}=1$. **Four times the data halves the SE**; the SD of the data stays about 12. SE describes the precision of the mean, SD the spread of individuals.
 :::
 
 ## 7. Confidence interval expression (leave $t^*$)
@@ -389,6 +470,37 @@ Leave $t^*$ unevaluated if told to. **Notes Q84** (normal critical value given):
 - Resampling individual rows when observations are dependent (patients, schools, time series — use the right unit or a block bootstrap).
 :::
 
+## 7.2 Confidence interval and bootstrap question types
+
+:::example CI-1. What happens to the width?
+| change | width | why |
+|---|---|---|
+| 90% → 99% confidence | wider | larger critical value $t^*$ |
+| $n$ quadruples | halves | $\text{SE}=s/\sqrt n$ |
+| more variable data ($s$ doubles) | doubles | SE doubles |
+| correlated rows treated as independent | **too narrow** | effective $n$ is smaller than the row count |
+| biased sample, huge $n$ | very narrow around the **wrong** value | precision does not imply validity |
+:::
+
+:::example CI-2. True or false: interpreting a 95% CI of [48, 52]
+- "There is a 95% probability the true mean is in [48, 52]." **False** (frequentist): the parameter is fixed; the 95% refers to the procedure.
+- "If we repeated the sampling many times, about 95% of such intervals would contain the true mean." **True.**
+- "95% of individual values lie between 48 and 52." **False**: the CI is about the mean, not individuals.
+- "A 99% CI from the same data would be narrower." **False**: wider.
+:::
+
+:::example CI-3. Reading a test result from a CI
+**Question.** A 95% CI for a mean difference (new − old) is [0.4, 3.1]. Another study gives [−0.5, 2.0]. What do they say about $H_0$: difference = 0 at $\alpha=0.05$?
+The first **excludes 0** → reject $H_0$; the second **includes 0** → fail to reject. ==A 95% CI that excludes the null value corresponds to rejecting at the 5% level== (two-sided).
+:::
+
+:::example CI-4. Bootstrap quick checks
+- Resample **with** replacement, same size $n$.
+- 95% percentile CI = 2.5th and 97.5th percentiles of the **sorted** bootstrap statistics; 90% = 5th and 95th.
+- Patients with many records → resample **patients**; time series → **block** bootstrap.
+- A bootstrap from a biased sample is still biased.
+:::
+
 ## 8. Hypotheses, p-values and the conclusion
 
 **Template:** "$H_0$: [no effect / no difference / parameter equals reference]; $H_1$: [difference, or a stated direction]." Reasoning: $H_0$ is the **reference condition** we test against; the direction goes in $H_1$ only if fixed in advance.
@@ -403,6 +515,65 @@ Leave $t^*$ unevaluated if told to. **Notes Q84** (normal critical value given):
 **Decision and conclusion** (at $\alpha=0.05$):
 - $p=0.012\le0.05$ → **reject $H_0$**: "there is statistically significant evidence at the 5% level that [the means differ]".
 - $p=0.18>0.05$ → **fail to reject $H_0$**: "there is insufficient evidence to reject $H_0$ at the 5% level". !!Never write "we accept/prove $H_0$".!!
+
+## 8.1 Hypothesis-testing question types
+
+:::example H-1. Decide and conclude
+| $p$ | $\alpha$ | decision | conclusion sentence |
+|---|---|---|---|
+| 0.003 | 0.05 | reject $H_0$ | statistically significant evidence at the 5% level that … |
+| 0.04 | 0.05 | reject $H_0$ | significant at 5% |
+| 0.04 | 0.01 | fail to reject | insufficient evidence at the 1% level |
+| 0.20 | 0.05 | fail to reject | insufficient evidence to reject $H_0$ at the 5% level — **not** "$H_0$ is true" |
+
+The same $p$ can lead to different decisions at different $\alpha$; that is why $\alpha$ is fixed **before** the analysis.
+:::
+
+:::example H-2. Which error is it, and what is its cost?
+**Question.** For each, name the error type.
+1. $H_0$: the drug has no effect. The study finds an effect, but the drug truly does nothing. → **Type I** (false positive): an ineffective drug is approved.
+2. $H_0$: the machine is centred at 500 mL. It is off-centre, but the test does not detect it. → **Type II** (false negative): defective bottles keep shipping.
+3. $H_0$: the transaction is legitimate. A legitimate transaction is blocked. → **Type I**: an annoyed customer.
+4. $H_0$: the patient is healthy. A sick patient is cleared. → **Type II**: a missed diagnosis.
+:::
+
+:::example H-3. One-sided or two-sided?
+- "Does the new method **change** the mean score?" → two-sided, $H_1:\mu\neq\mu_0$.
+- "Does the new drug **lower** blood pressure?" (stated in advance) → one-sided, $H_1:\mu_{\text{new}}<\mu_{\text{old}}$.
+- !!Switching to one-sided after seeing the data is $p$-hacking!! (§3.10.1).
+:::
+
+:::example H-4. What changes power?
+| change | power | Type II error $\beta$ |
+|---|---|---|
+| larger sample | ↑ | ↓ |
+| larger true effect | ↑ | ↓ |
+| more variable data | ↓ | ↑ |
+| stricter $\alpha$ (0.05 → 0.01) | ↓ | ↑ (fewer Type I errors) |
+| noisier measurement | ↓ | ↑ |
+
+**Numerical:** $\beta=0.25$ → power $=0.75$; a study with power 0.60 misses a real effect of that size 40% of the time.
+:::
+
+:::example H-5. True or false about $p=0.03$
+- "3% chance $H_0$ is true." **False.**
+- "If $H_0$ and the model were true, results at least this extreme would occur 3% of the time." **True.**
+- "The effect is large." **False** — need the effect size.
+- "With $n=10^6$, $p<0.001$ proves the effect matters." **False** — tiny effects become significant with huge $n$.
+- "A non-significant result proves no effect." **False** — it may be low power.
+:::
+
+:::question H-P1. $H_0$: a new website layout does not change the conversion rate. Write $H_1$, then the conclusion for $p=0.07$ at $\alpha=0.05$.
+:::solution Answer
+$H_1$: the conversion rate differs (two-sided). $0.07>0.05$ → fail to reject: insufficient evidence at the 5% level that the layout changes conversion — not proof that it has no effect.
+:::
+:::
+
+:::question H-P2. A spam filter tests $H_0$: "the email is legitimate". Which error is a real email sent to spam, and which is spam reaching the inbox?
+:::solution Answer
+Real email to spam = rejecting a true $H_0$ = **Type I**. Spam in the inbox = failing to reject a false $H_0$ = **Type II**.
+:::
+:::
 
 ## 9. Type I error from a confusion matrix
 
@@ -448,6 +619,27 @@ Largest $k$ that passes is **5**, so reject the first **five**: $0.001,0.006,0.0
 :::
 
 Notes' Example 130 ($0.001,0.008,0.012,0.020,\dots$): largest $k=4$, reject four.
+
+## 10.1 Multiple-testing question types
+
+:::example M-1. Expected false positives and family-wise risk
+**Question.** 20 hypotheses, all truly null, each tested at $\alpha=0.05$. Expected number of false positives? Probability of at least one?
+Expected $=20\times0.05=1$. $P(\ge1)=1-0.95^{20}\approx0.64$. With Bonferroni each test uses $0.05/20=0.0025$.
+:::
+
+:::example M-2. Same data, different procedures
+**Question.** $p$-values $0.004, 0.010, 0.030, 0.045$ ($m=4$, level 0.05). Which are rejected with no correction, Bonferroni, and BH?
+- **No correction:** all four ($\le0.05$).
+- **Bonferroni** ($0.05/4=0.0125$): $0.004$, $0.010$.
+- **BH** (thresholds $0.0125, 0.025, 0.0375, 0.05$): $0.004\le0.0125$ ✓, $0.010\le0.025$ ✓, $0.030\le0.0375$ ✓, $0.045\le0.05$ ✓ → largest $k=4$ → all four.
+BH rejects more than Bonferroni because it controls the **proportion** of false discoveries, not the chance of any.
+:::
+
+:::example M-3. "Adding hypotheses" questions
+- More tests → Bonferroni threshold $\alpha/m$ shrinks → each test is harder to pass (lower power).
+- In BH, a hypothesis that fails its own threshold is still rejected if a **later** rank passes.
+- Reporting only the significant results of many tests hides the multiplicity: report all tests.
+:::
 
 ## 11. Practice (answers hidden)
 
