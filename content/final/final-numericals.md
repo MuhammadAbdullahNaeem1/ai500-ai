@@ -87,7 +87,7 @@ The exam can give you **some** of the numbers and ask for the rest, or ask what 
 
 **Step 1 — Positive row.** Recall $=1$ means $FN=0$, so $TP=40$.
 **Step 2 — Predicted-positive column.** 60 alarms $=TP+FP$, so $FP=60-40=20$.
-**Step 3 — Negative row.** 60 negatives, so $TN=60-20=40$.
+**Step 3 — Negative row.** Actual negatives $=100-40=60$ healthy patients. Each one is either flagged (FP) or not (TN), so $FP+TN=60$ and $TN=60-20=40$.
 
 | | predicted + | predicted − | total |
 |---|---|---|---|
