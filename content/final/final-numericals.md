@@ -194,7 +194,14 @@ $FP=0$, $TN=150$; $TP=30$, $FN=20$. Precision $=30/30=1$; accuracy $=(30+150)/20
 **Method:** for each threshold, classify, count TP and FP, then plot the point (FPR, TPR). Add $(0,0)$ (threshold above every score) and $(1,1)$ (threshold 0). ==Lowering the threshold moves you up and to the right.==
 
 :::example Plotting the ROC for thresholds 0.9, 0.7, 0.5, 0.3, 0.1
-**Question.** Using the 12 patients above (6 positives, 6 negatives), plot the ROC curve for $\tau\in\{0.9,0.7,0.5,0.3,0.1\}$ and estimate the AUROC.
+**Question.** A model gives these probabilities for 12 patients (1 = disease; 6 positives, 6 negatives). Plot the ROC curve for $\tau\in\{0.9,0.7,0.5,0.3,0.1\}$ and estimate the AUROC.
+
+| patient | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| actual | 1 | 1 | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
+| $p$ | 0.95 | 0.85 | 0.80 | 0.70 | 0.65 | 0.55 | 0.45 | 0.40 | 0.30 | 0.25 | 0.15 | 0.05 |
+
+**How to fill one row** (predict disease if $p\ge\tau$). For $\tau=0.7$: the patients with $p\ge0.7$ are 1, 2, 3, 4 (0.95, 0.85, 0.80, 0.70). Of these, patients 1, 2 and 4 are actual 1 → **TP = 3**; patient 3 is actual 0 → **FP = 1**. The other positives (5, 7, 10) are missed → **FN = 3**; the other negatives (6, 8, 9, 11, 12) are cleared → **TN = 5**. So TPR $=3/6=0.5$ and FPR $=1/6=0.167$. Repeat for every threshold:
 
 **Step 1 — One row per threshold.**
 
