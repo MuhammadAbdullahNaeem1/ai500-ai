@@ -367,7 +367,16 @@ $$
 **Question.** Both say abnormal: 40; A abnormal, B normal: 10; A normal, B abnormal: 5; both normal: 45. Find $\kappa$.
 
 **Step 1.** $P_o=\frac{40+45}{100}=0.85$.
-**Step 2.** A abnormal $=\frac{50}{100}=0.5$; B abnormal $=\frac{45}{100}=0.45$. $P_e=0.5(0.45)+0.5(0.55)=0.225+0.275=0.50$.
+**Step 2 — Put the counts in a table and read each rater's totals.**
+
+| A ↓ / B → | B abnormal | B normal | A total |
+|---|---|---|---|
+| A abnormal | **40** | 10 | 50 |
+| A normal | 5 | **45** | 50 |
+| B total | 45 | 55 | 100 |
+
+A: abnormal $50/100=0.5$, normal $50/100=0.5$. B: abnormal $45/100=0.45$, normal $55/100=0.55$.
+$P_e=\underbrace{0.5\times0.45}_{\text{both abnormal by chance}}+\underbrace{0.5\times0.55}_{\text{both normal by chance}}=0.225+0.275=0.50$.
 **Step 3.** $\kappa=\frac{0.85-0.50}{1-0.50}=0.70$: **substantial** agreement (Landis–Koch 0.61–0.80).
 :::
 
