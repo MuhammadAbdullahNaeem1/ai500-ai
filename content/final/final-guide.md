@@ -13,6 +13,13 @@
 <a href="mid-solved.html">Real Midterm (solved)</a>
 </div>
 
+:::exam What Sir said about the final (class, 28 Nov)
+- Numerical problems; **Module 3 is the exam**.
+- **5–6 plots** to interpret, with short questions about them.
+- **A problem to compute a confidence interval** (t* with df = n − 1), and **scenarios: "will the CI be narrower or wider?"** — see [Final numericals §7](final-numericals.html#7-confidence-interval-expression-leave).
+- The bootstrap (Efron) was taught as the alternative to the t-distribution — class example: [Final numericals §7.1](final-numericals.html#7-1-bootstrap-confidence-interval-percentile-method).
+:::
+
 ## 1. Syllabus map
 
 | # | topic | formulas given? | study here |
