@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>★ Real Midterm (solved) · AI 500</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16161a" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="topbar">
+  <button class="iconbtn" id="menuBtn" aria-label="Open contents" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="topbrand" href="index.html">AI 500<span>★ Real Midterm (solved)</span></a>
+  <button class="iconbtn themebtn" aria-label="Toggle dark mode"><svg class="i-moon" viewBox="0 0 24 24" width="19" height="19"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="19" height="19"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="wrap">
+<aside class="side" id="side">
+  <div class="side-head">
+    <a class="brand" href="index.html">AI 500 — Foundations of AI<span>Foundations of AI · Fall 2026</span></a>
+    <button class="iconbtn themebtn" aria-label="Toggle dark mode"><svg class="i-moon" viewBox="0 0 24 24" width="17" height="17"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+  </div>
+  <nav><a href="index.html">Home</a>
+<a href="start-here.html">Start here (how to use)</a>
+<div class="nav-section">Final exam (Module 3)</div>
+<a href="final-guide.html">★ Final exam guide</a>
+<a href="final-numericals.html">★ Final numericals</a>
+<a href="final-code.html">★ Code questions</a>
+<a href="final-mock-a.html">★ Mock Final A</a>
+<a href="m3-examples.html">★ All notes examples (Ex. 65–131)</a>
+<a href="m3c-notes.html">Notes C — sampling, inference, testing</a>
+<a href="m3-answers-3.html">Back questions Q73–100</a>
+<a href="m3-scenarios-2.html">Scenarios S5 · Reflections R4–R5</a>
+<a href="quiz3-solved.html">★ Real Quiz 3 (solved)</a>
+<a href="mid-solved.html" class="on" aria-current="page">★ Real Midterm (solved)</a>
+<div class="nav-section">Quiz 3 (28 Nov) — Module 3, §3.1–3.5</div>
+<a href="quiz3-guide.html">★ Quiz 3 guide</a>
+<a href="quiz3-numericals.html">★ Quiz 3 numericals</a>
+<a href="quiz3-formulas.html">★ Formula sheet</a>
+<a href="quiz3-quick-mocks.html">★ Quick mocks (gist answers)</a>
+<a href="m3-answers-1.html">★ Back questions Q1–36</a>
+<a href="m3-answers-2.html">★ Back questions Q37–72</a>
+<a href="m3-scenarios.html">★ Scenarios S1–S4 · Reflections R1–R3</a>
+<a href="quiz3-mock-a.html">★ Mock Quiz 3A</a>
+<a href="quiz3-mock-b.html">Mock Quiz 3B</a>
+<a href="quiz3-mock-c.html">Mock Quiz 3C</a>
+<div class="nav-section">Mid-term (31 Oct, Modules 1–2)</div>
+<a href="mid-guide.html">Mid guide</a>
+<a href="mid-mock-a.html">★ Mock Mid A</a>
+<a href="mid-mock-b.html">Mock Mid B</a>
+<a href="mid-mock-c.html">Mock Mid C</a>
+<div class="nav-section">Modules</div>
+<details class="grp"><summary>M1 · AI Landscape & Problem Framing</summary><a href="m1a-notes.html">Notes A — roots, philosophy, landscape</a><a href="m1b-notes.html">Notes B — pipeline, framing, failures</a><a href="m1-answers.html">Answers Q1–100</a><a href="m1-cases.html">Answers S, R, A</a></details>
+<details class="grp"><summary>M2 · Data Collection, Cleaning, Governance & Ethics</summary><a href="m2a-notes.html">Notes A — constructed data, sources, quality</a><a href="m2b-notes.html">Notes B — curation, cleaning, leakage</a><a href="m2c-notes.html">Notes C — documentation, governance, cases</a><a href="m2-definitions.html">★ Notes-exact definitions</a><a href="m2-answers-1.html">Answers Q1–50</a><a href="m2-answers-2.html">Answers Q51–100</a><a href="m2-scenarios.html">Scenarios S1–S5</a><a href="m2-reflections.html">Reflections R1–R5</a><a href="quiz2-numericals.html">★ Quiz 2 numericals</a></details>
+<details class="grp"><summary>M3 · EDA, Features & Statistical Thinking</summary><a href="m3a-notes.html">Notes A — EDA, unit of analysis, goals (3.1–3.2)</a><a href="m3b-notes.html">Notes B — plots, statistics, features (3.3–3.5)</a><a href="m3c-notes.html">Notes C — sampling, inference, testing (3.6–3.12)</a><a href="m3-answers-1.html">★ Back questions Q1–36</a><a href="m3-answers-2.html">★ Back questions Q37–72</a><a href="m3-answers-3.html">★ Back questions Q73–100</a><a href="m3-scenarios.html">★ Scenarios S1–S4 · Reflections R1–R3</a><a href="m3-scenarios-2.html">★ Scenarios S5 · Reflections R4–R5</a><a href="quiz3-numericals.html">★ Quiz 3 numericals</a><a href="m3-notes.html">Chapter map and PDF</a></details>
+<div class="nav-section">Quiz 2 (24 Oct)</div>
+<a href="quiz2-solved.html">★ Real Quiz 2 (solved)</a>
+<a href="quiz2-numericals.html">★ Quiz 2 numericals</a>
+<a href="quiz2-guide.html">Quiz 2 guide</a>
+<a href="quiz2-mock-a.html">★ Mock Quiz 2A</a>
+<a href="quiz2-mock-b.html">Mock Quiz 2B</a>
+<a href="quiz2-mock-c.html">Mock Quiz 2C</a>
+<div class="nav-section">Archive</div>
+<a href="quiz1-solved.html">Real Quiz 1 (solved)</a>
+<a href="assignments.html">Assignments & computational training</a>
+<a href="a2-missedcare.html">A2 Part A — MissedCare (your answers)</a>
+<details class="grp"><summary>PDFs & past material</summary><a href="resources.html">2026 course PDFs</a><a href="past-papers.html">Past exams & quizzes</a><a href="past-lectures.html">Past lectures</a><a href="past-practice.html">Problem sets & solutions</a><a href="past-tutorials.html">Tutorials & demo code</a></details></nav>
+  
+</aside>
+<main>
+  
+  
+  <h1>Real Midterm (solved) — 31 October 2026</h1>
+<p><strong>100 points · 75 minutes · Modules 1–2.</strong> The instructor&#39;s solution scheme for the <em>Hostel Laundry</em> version, condensed. Three versions were set (same structure, different scenario); all three solution PDFs are linked. The final is described as &quot;quite similar to quizzes&quot;, and this paper shows how the confusion-matrix and cost numericals are marked.</p>
+<div class="pdf-links">
+<a href="pdfs/exams/Midterm-2026-Hostel-Laundry-Solution.pdf">Hostel Laundry (PDF)</a>
+<a href="pdfs/exams/Midterm-2026-Campus-Shuttle-Solution.pdf">Campus Shuttle (PDF)</a>
+<a href="pdfs/exams/Midterm-2026-Cafeteria-Lunch-Solution.pdf">Cafeteria Lunch (PDF)</a>
+<a href="final-guide.html">Final exam guide</a>
+</div>
+
+<div class="orig-q"><div class="oq-head"><span class="oq-lab">📄 Original question</span><span class="oq-src">Hostel Laundry Machine Breakdowns</span></div><div class="oq-body"><p>At 17:00 a facilities officer reviews evening bookings. A <strong>breakdown</strong> = a machine stops for more than 15 consecutive minutes during 18:00–20:00. Only <strong>two technicians</strong>. Data: machine age, maintenance history, sensor tests, electricity reports, reservations, caretaker checklists, resident chat. Vibration sensors freeze as batteries weaken; caretaker checks done before 17:00 are uploaded later; duplicate complaints; occupied machines reported broken, real failures unreported; app use 85% (main hostels) vs 35% (annex). Labels verified from machine-cycle records. Costs: missed breakdown 6 units, false alert 2 units.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>field</th>
+<th>event time</th>
+<th>available</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A. maintenance history</td>
+<td>yesterday</td>
+<td>yesterday</td>
+</tr>
+<tr>
+<td>B. caretaker inspection</td>
+<td>16:52</td>
+<td><strong>17:12</strong></td>
+</tr>
+<tr>
+<td>C. vibration test</td>
+<td>16:43</td>
+<td>16:46</td>
+</tr>
+<tr>
+<td>D. booking list</td>
+<td>16:40</td>
+<td>16:42</td>
+</tr>
+<tr>
+<td>E. power-supply status</td>
+<td>16:50</td>
+<td>16:54</td>
+</tr>
+<tr>
+<td>F. actual interruption</td>
+<td>18:35</td>
+<td><strong>18:38</strong></td>
+</tr>
+</tbody></table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>method</th>
+<th>TP</th>
+<th>FN</th>
+<th>FP</th>
+<th>TN</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AI alert</td>
+<td>27</td>
+<td>8</td>
+<td>17</td>
+<td>48</td>
+</tr>
+<tr>
+<td>current rule</td>
+<td>20</td>
+<td>15</td>
+<td>9</td>
+<td>56</td>
+</tr>
+</tbody></table></div>
+</div></div><div class="oq-sol">Worked solution</div>
+
+<section class="question"><div class="q-head">(a)(i) [10] Specify unit of analysis, index time, prediction period, verified target, model output, final action.</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p>Unit: <strong>machine × scheduled evening</strong> (2) · index time <strong>17:00</strong> (1) · period <strong>18:00–20:00</strong> (2) · label: verified &gt;15-minute breakdown from independent records (2) · output: machine-specific probability/score (1) · action: notices and <strong>at most two technicians</strong> (2).</p>
+</div></details>
+</section>
+
+<section class="question"><div class="q-head">(a)(ii–iii) [10] Classification or regression? A non-AI baseline?</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p><strong>Binary classification</strong> — the target is an event indicator under the &gt;15-minute rule (duration is quantitative, but the target is not). Baseline: the current rule (severe vibration at last inspection or ≥ 2 faults in the past week), applied to the <strong>same</strong> verified machine-evenings using information available at 17:00.</p>
+</div></details>
+</section>
+
+<section class="question"><div class="q-head">(b) [20] Three data-quality problems; why chat reports are unreliable labels; two cleaning/validation actions.</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p>Problems (issue, mechanism, effect — 3 each): <strong>stale frozen vibration readings</strong>; checklists <strong>uploaded after 17:00</strong> (availability gap, leakage); <strong>duplicate complaints</strong> inflating counts (also: 85% vs 35% app use; occupied ≠ broken). Chat labels: <strong>false positive</strong> (occupied machine called broken) and <strong>false negative</strong> (real breakdown unreported, esp. annex) — complaints ≠ verified downtime. Actions: sensor-age/freshness flags; reconcile cycle records with signed maintenance reports; deduplicate by machine/event; audit missingness by hostel. Blindly dropping annex data risks selection bias.</p>
+</div></details>
+</section>
+
+<section class="question"><div class="q-head">(c) [20] Which Exhibit 1 fields cannot be used at 17:00? Design the splits. Why does a random split overstate performance? How keep training and live features consistent?</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p><strong>B</strong> (completed 16:52 but uploaded <strong>17:12</strong>) and <strong>F</strong> (observed 18:35 — a future outcome). Splits: earlier weeks train, later validation, <strong>latest test</strong>; hold out <strong>unseen machines/buildings</strong>; keep shared power-fluctuation evenings in one partition; never tune on test. Random record split puts the same machine and outage evening in train and test → optimistic. Consistency: rebuild training rows <strong>as of 17:00</strong>, same versioned feature code, freshness thresholds and missing-value logic live.</p>
+</div></details>
+</section>
+
+<section class="question"><div class="q-head">(d) [20] Recall and precision for both methods; weighted cost (6·FN + 2·FP); which merits further testing?</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p>AI: recall <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>27</mn><mi mathvariant="normal">/</mi><mn>35</mn><mo>=</mo><mn>77.14</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">27/35=77.14\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">27/35</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">77.14%</span></span></span></span>, precision <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>27</mn><mi mathvariant="normal">/</mi><mn>44</mn><mo>=</mo><mn>61.36</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">27/44=61.36\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">27/44</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">61.36%</span></span></span></span>. Rule: recall <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi mathvariant="normal">/</mi><mn>35</mn><mo>=</mo><mn>57.14</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">20/35=57.14\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">20/35</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">57.14%</span></span></span></span>, precision <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi mathvariant="normal">/</mi><mn>29</mn><mo>=</mo><mn>68.97</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">20/29=68.97\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">20/29</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">68.97%</span></span></span></span>. Cost: AI <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo stretchy="false">(</mo><mn>8</mn><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mn>17</mn><mo stretchy="false">)</mo><mo>=</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">6(8)+2(17)=82</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">6</span><span class="mopen">(</span><span class="mord">8</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mopen">(</span><span class="mord">17</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">82</span></span></span></span>; rule <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo stretchy="false">(</mo><mn>15</mn><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mn>9</mn><mo stretchy="false">)</mo><mo>=</mo><mn>108</mn></mrow><annotation encoding="application/x-tex">6(15)+2(9)=108</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">6</span><span class="mopen">(</span><span class="mord">15</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mopen">(</span><span class="mord">9</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">108</span></span></span></span>; <strong>AI 26 units cheaper</strong>. AI merits further controlled testing (higher recall, lower cost) though it raises more false alerts (17 vs 9) with only two technicians. A choice with no numbers loses marks.</p>
+</div></details>
+</section>
+
+<section class="question"><div class="q-head">(e) [20] Representativeness risks and a subgroup check; two privacy safeguards; two pass/fail dataset gates; ten flags but two technicians.</div>
+<details class="solution solution"><summary>Official answer</summary><div class="sol-body"><p>Risks: low annex app use under-represents annex failures; frozen sensors degrade data unevenly — compare <strong>verified recall/FNR and stale-sensor rates by building or machine age</strong>. Privacy: minimise/pseudonymise identities and booking histories; role-based access, encryption, retention limits, access logs. Gates: <strong>PASS only if every feature was available by 17:00</strong> (exclude B, F); coverage/quality gate (e.g. ≥ 95% valid timestamps per building). Ten flags: verify top cases, send <strong>at most two</strong> technicians by risk, bookings, safety and travel time; notify and monitor the rest; human confirmation and documented overrides.</p>
+</div></details>
+</section>
+
+  <nav class="pagenav">
+    <a class="pv" href="quiz3-solved.html">← Previous<b>★ Real Quiz 3 (solved)</b></a>
+    <a class="nx" href="quiz3-guide.html">Next →<b>★ Quiz 3 guide</b></a>
+  </nav>
+  <div class="foot">AI 500 · Fall 2026 · study notes</div>
+</main>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button class="iconbtn lb-close" aria-label="Close">✕</button></div>
+<script src="assets/site.js" defer></script>
+</body></html>
