@@ -6,6 +6,7 @@
 <a href="final-numericals.html">★ Final numericals</a>
 <a href="final-mock-a.html">★ Mock Final A</a>
 <a href="final-code.html">★ Code questions</a>
+<a href="m3-examples.html">★ All notes examples as questions</a>
 <a href="m3c-notes.html">M3 Notes C (3.6–3.12)</a>
 <a href="m3-answers-3.html">Back questions Q73–100</a>
 <a href="quiz3-solved.html">Real Quiz 3 (solved)</a>
@@ -81,7 +82,8 @@
 
 1. [Real Quiz 3](quiz3-solved.html) rubrics (15 min).
 2. [Final numericals](final-numericals.html) sections 1–9, then its practice set without looking.
-3. [Notes C](m3c-notes.html) and [Q73–100](m3-answers-3.html) — use **Test me** on the answers page.
+3. [All notes examples as questions](m3-examples.html) — every Example 65–131.
+4. [Notes C](m3c-notes.html) and [Q73–100](m3-answers-3.html) — use **Test me** on the answers page.
 4. [Code questions](final-code.html).
 5. [Mock Final A](final-mock-a.html), timed.
 6. Scenarios [S5, R4, R5](m3-scenarios-2.html) for the hypothesis-testing write-ups.

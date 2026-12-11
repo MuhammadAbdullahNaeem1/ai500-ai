@@ -37,6 +37,11 @@
       "file": "final/final-mock-a.md"
     },
     {
+      "id": "m3-examples",
+      "title": "★ All notes examples (Ex. 65–131)",
+      "file": "practice/m3-examples.md"
+    },
+    {
       "id": "m3c-notes",
       "title": "Notes C — sampling, inference, testing"
     },
