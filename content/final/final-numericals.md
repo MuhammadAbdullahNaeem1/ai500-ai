@@ -297,7 +297,9 @@ $TP=0.8\times50=40$, $FN=10$; $FP=0.2\times200=40$, $TN=160$. Precision $=40/80=
 :::
 
 :::example ROC-2. Choose a threshold under a constraint
-**Question.** A clinic has 100 sick and 900 healthy patients a day and can review at most **120 alarms per day**. Which threshold should it use, and what are recall and precision?
+**Question.** A clinic has 100 sick and 900 healthy patients a day and can review at most **120 alarms per day**. The model's ROC curve (measured on a validation set) gives these **(FPR, TPR) points** for four thresholds. Which threshold should it use, and what are recall and precision?
+
+FPR and TPR are **given** — you only compute the alarms: alarms $=TP+FP=\text{TPR}\times100+\text{FPR}\times900$ (sick flagged + healthy flagged).
 
 | τ | FPR | TPR | alarms $=100\,\text{TPR}+900\,\text{FPR}$ | fits? |
 |---|---|---|---|---|
