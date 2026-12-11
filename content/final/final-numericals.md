@@ -52,6 +52,135 @@ Every calculation on the final-exam syllabus, worked step by step. **No formulas
 **Step 2 — Metrics.** TPR = sensitivity = recall $=\frac{4}{6}=0.667$; specificity $=\frac46=0.667$; FPR $=\frac26=0.333$; precision $=\frac{4}{4+2}=0.667$; $F_1=\frac{2(4)}{2(4)+2+2}=\frac{8}{12}=0.667$; accuracy $=\frac{4+4}{12}=0.667$.
 :::
 
+## 1.1 Question types: working backwards and "what if"
+
+The exam can give you **some** of the numbers and ask for the rest, or ask what one metric being extreme tells you. Every one of these is solved with the same three facts.
+
+> **Notes wording** — “Sensitivity (also called true positive rate or recall) is a performance metric that measures a model’s ability to correctly identify all actual positive cases, calculated as the proportion of true positives among all real positives” (M1, footnote 137)
+
+:::exam The three facts behind every reverse question
+1. **Rows are fixed by reality.** Actual positives $P=TP+FN$; actual negatives $N=FP+TN$. Recall/sensitivity and FNR live in the **positive row**; specificity and FPR live in the **negative row**.
+2. **Complements:** recall $+$ FNR $=1$; specificity $+$ FPR $=1$.
+3. **Precision uses the predicted-positive column:** $TP/(TP+FP)$ — the only common metric that mixes both rows, so it depends on **prevalence**.
+:::
+
+### What an extreme value forces
+
+| if… | then… | what it does **not** tell you |
+|---|---|---|
+| recall $=100\%$ | $FN=0$ (every real positive caught); FNR $=0$ | nothing about FP: precision and specificity can be anything |
+| specificity $=100\%$ | $FP=0$, so FPR $=0$ and precision $=1$ (if $TP>0$) | nothing about FN: recall can be low |
+| precision $=100\%$ | $FP=0$ (every flag is real) | recall can still be low |
+| the model predicts **everyone positive** | recall $=1$, specificity $=0$, FPR $=1$, precision $=$ prevalence | — |
+| the model predicts **everyone negative** | recall $=0$, specificity $=1$, $F_1=0$, precision undefined ($0/0$), accuracy $=$ share of negatives | — |
+| recall $=$ precision $=100\%$ | $FP=FN=0$: a perfect classifier | — |
+
+==A single extreme metric never describes the model==: recall 100% is trivially reached by flagging everyone.
+
+:::example R1. Recall is 100% — fill in the rest
+**Question.** Of 100 patients, 40 have the disease. The model's recall is 100% and it raises 60 alarms in total. Build the confusion matrix and find precision, specificity, FPR, accuracy and $F_1$.
+
+**Step 1 — Positive row.** Recall $=1$ means $FN=0$, so $TP=40$.
+**Step 2 — Predicted-positive column.** 60 alarms $=TP+FP$, so $FP=60-40=20$.
+**Step 3 — Negative row.** 60 negatives, so $TN=60-20=40$.
+
+| | predicted + | predicted − | total |
+|---|---|---|---|
+| actual + | TP = 40 | FN = 0 | 40 |
+| actual − | FP = 20 | TN = 40 | 60 |
+
+**Step 4 — Metrics.** Precision $=40/60=0.667$; specificity $=40/60=0.667$; FPR $=20/60=0.333$; accuracy $=(40+40)/100=0.80$; $F_1=\dfrac{2(0.667)(1)}{0.667+1}=0.80$.
+
+**Interpretation.** Catching every case cost 20 false alarms. If the model flagged all 100, recall would still be 100% but precision would fall to $40/100=0.40$ (the prevalence) and specificity to 0.
+:::
+
+:::example R2. Build the matrix from N, prevalence, sensitivity and specificity
+**Question.** 1,000 patients, prevalence 10%, sensitivity 0.90, specificity 0.80. Build the matrix and find precision, accuracy and $F_1$.
+
+**Step 1 — Split by reality.** Positives $=0.10\times1000=100$; negatives $=900$.
+**Step 2 — Positive row.** $TP=0.90\times100=90$; $FN=100-90=10$.
+**Step 3 — Negative row.** $TN=0.80\times900=720$; $FP=900-720=180$.
+
+| | predicted + | predicted − | total |
+|---|---|---|---|
+| actual + | 90 | 10 | 100 |
+| actual − | 180 | 720 | 900 |
+
+**Step 4 — Metrics.** Precision $=90/(90+180)=0.333$; accuracy $=(90+720)/1000=0.81$; $F_1=\dfrac{2(0.333)(0.9)}{0.333+0.9}=0.486$.
+
+**Interpretation.** Good sensitivity and specificity, yet **two of every three alarms are false**, because negatives outnumber positives 9 to 1. !!High sensitivity and specificity do not guarantee high precision when prevalence is low.!!
+:::
+
+:::example R3. Same test, rarer disease — precision collapses
+**Question.** Keep sensitivity 0.90 and specificity 0.80 but use 10,000 patients with prevalence 1%. What is the precision?
+
+Positives $=100$: $TP=90$, $FN=10$. Negatives $=9{,}900$: $TN=0.8\times9900=7920$, $FP=1980$. Precision $=90/(90+1980)\approx0.043$.
+
+Only about **4%** of alarms are real, although sensitivity and specificity did not change. Recall, specificity and FPR are computed **within a row**, so prevalence does not affect them; precision mixes rows, so it does.
+:::
+
+:::example R4. From precision and recall back to the counts
+**Question.** A model has $TP=40$, precision $0.8$ and recall $0.5$. Find FP, FN and $F_1$.
+
+- Precision $=\dfrac{TP}{TP+FP}$ → $0.8=\dfrac{40}{40+FP}$ → $40+FP=50$ → $FP=10$.
+- Recall $=\dfrac{TP}{TP+FN}$ → $0.5=\dfrac{40}{40+FN}$ → $40+FN=80$ → $FN=40$.
+- $F_1=\dfrac{2(0.8)(0.5)}{0.8+0.5}=\dfrac{0.8}{1.3}\approx0.615$ (check: $\dfrac{2(40)}{2(40)+10+40}=\dfrac{80}{130}$).
+
+TN cannot be found without the total or the number of negatives.
+:::
+
+:::example R5. From accuracy and recall to the full matrix
+**Question.** 200 cases, 50 actual positives, accuracy 0.85, recall 0.80. Find TP, FN, TN, FP, precision and specificity.
+
+- Recall: $TP=0.8\times50=40$, $FN=10$.
+- Accuracy: correct $=0.85\times200=170=TP+TN$, so $TN=170-40=130$.
+- Negatives $=150$, so $FP=150-130=20$.
+- Precision $=40/60=0.667$; specificity $=130/150=0.867$.
+:::
+
+:::example R6. The "always negative" model
+**Question.** 1,000 transactions, 50 fraudulent. A model labels every transaction legitimate. Give accuracy, recall, specificity, precision and $F_1$.
+
+$TP=0$, $FN=50$, $FP=0$, $TN=950$. Accuracy $=950/1000=0.95$; recall $=0$; specificity $=1$; precision $=0/0$, undefined; $F_1=0$. ==95% accuracy while catching no fraud at all== — the accuracy paradox.
+:::
+
+### What changes when the threshold moves
+
+| lower the threshold $\tau$ (flag more) | raise the threshold (flag less) |
+|---|---|
+| TP ↑, FN ↓ → **recall ↑** | recall ↓ |
+| FP ↑, TN ↓ → **specificity ↓, FPR ↑** | specificity ↑, FPR ↓ |
+| precision usually ↓ (more false alarms) | precision usually ↑ |
+| moves **up and right** along the ROC curve | moves down and left |
+
+The ROC curve and AUROC do **not** change with the threshold; only the operating point on the curve does.
+
+### Practice (answers hidden)
+
+:::question R-P1. N = 400, prevalence 20%, sensitivity 0.90, specificity 0.8875. Build the matrix; give precision, accuracy and F1.
+:::solution Answer
+Positives 80: $TP=72$, $FN=8$. Negatives 320: $TN=0.8875\times320=284$, $FP=36$. Precision $=72/108=0.667$; accuracy $=(72+284)/400=0.89$; $F_1=2(0.667)(0.9)/(1.567)=0.766$.
+:::
+:::
+
+:::question R-P2. 100 cases, 25 positive. The model flags everyone. Give recall, specificity, FPR, precision, accuracy and F1.
+:::solution Answer
+$TP=25$, $FN=0$, $FP=75$, $TN=0$. Recall $=1$; specificity $=0$; FPR $=1$; precision $=0.25$ (= prevalence); accuracy $=0.25$; $F_1=2(0.25)(1)/1.25=0.40$.
+:::
+:::
+
+:::question R-P3. TP = 60, precision 0.75, recall 0.60. Find FP, FN and F1.
+:::solution Answer
+$FP=60/0.75-60=20$; $FN=60/0.6-60=40$; $F_1=\dfrac{2(60)}{2(60)+20+40}=\dfrac{120}{180}=0.667$.
+:::
+:::
+
+:::question R-P4. Specificity is 100% and recall is 60% with 50 positives and 150 negatives. Fill the matrix and give precision and accuracy.
+:::solution Answer
+$FP=0$, $TN=150$; $TP=30$, $FN=20$. Precision $=30/30=1$; accuracy $=(30+150)/200=0.90$. Perfect precision, yet 20 cases missed.
+:::
+:::
+
 ## 2. ROC curve from a probability table
 
 **Method:** for each threshold, classify, count TP and FP, then plot the point (FPR, TPR). Add $(0,0)$ (threshold above every score) and $(1,1)$ (threshold 0). ==Lowering the threshold moves you up and to the right.==

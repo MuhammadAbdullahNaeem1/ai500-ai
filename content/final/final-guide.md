@@ -15,7 +15,7 @@
 
 | # | topic | formulas given? | study here |
 |---|---|---|---|
-| 2 | confusion matrix, TP/FP/TN/FN, TPR, FPR, sensitivity, specificity, precision, recall, F1 — **with definitions** | **no** | [Final numericals §1](final-numericals.html#1-confusion-matrix-from-data) · [Quiz 2 numericals](quiz2-numericals.html) |
+| 2 | confusion matrix, TP/FP/TN/FN, TPR, FPR, sensitivity, specificity, precision, recall, F1 — **with definitions** | **no** | [Final numericals §1](final-numericals.html#1-confusion-matrix-from-data) · [§1.1 reverse & what-if](final-numericals.html#1-1-question-types-working-backwards-and-quot-what-if-quot) · [Quiz 2 numericals](quiz2-numericals.html) |
 | 3 | plot a ROC from a probability table; analyse ROC curves; AUROC | no | [Final numericals §2–3](final-numericals.html#2-roc-curve-from-a-probability-table) |
 | 4 | Platt scaling; Cohen's κ | **yes** — know how to use them | [Final numericals §4](final-numericals.html#4-platt-scaling-formula-given) |
 | 5 | mean, median, variance, SD, **SE**, percentiles, Q1–Q3, IQR | **no** | [Final numericals §6](final-numericals.html#6-descriptive-statistics-no-formulas-given) · [Quiz 3 numericals](quiz3-numericals.html) |
