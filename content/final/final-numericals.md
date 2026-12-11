@@ -727,6 +727,52 @@ The known-σ interval is **narrower**: it uses $z^*=1.96$ instead of $t^*_{0.975
 
 ## 8. Hypotheses, p-values and the conclusion
 
+### 8.0 Start here — what a hypothesis-testing question looks like
+
+> **Notes wording** — “Hypothesis testing provides a formal framework for using sample data to evaluate claims about a population or data-generating process.” (§3.8)
+
+**The idea in one picture: a courtroom.** $H_0$ is "innocent" — the boring, no-effect claim we assume unless the evidence is strong. The data are the evidence. The p-value says how surprising the evidence would be **if $H_0$ were true**. Very surprising (small $p$) → **reject $H_0$** ("guilty"). Not surprising enough → **fail to reject $H_0$** ("not guilty") — which is **not** the same as proving innocence.
+
+:::exam The five steps — every hypothesis question is some of these
+1. **Hypotheses.** $H_0$: no effect / no difference / equals the reference value. $H_1$: the departure you want to detect (two-sided "≠" unless a direction was fixed in advance). Give a one-line reason.
+2. **Test statistic.** $T=\dfrac{\text{estimate}-\text{null value}}{\text{standard error}}$ — for a mean, $T=\dfrac{\bar x-\mu_0}{s/\sqrt n}$ (§3.8.2).
+3. **p-value.** Usually **given**. Define it in the notes' words and interpret it.
+4. **Decision.** $p\le\alpha$ → reject $H_0$; $p>\alpha$ → fail to reject.
+5. **Conclusion in context**, plus (if asked) what a Type I / Type II error would mean here and what changes power.
+:::
+
+:::example H-0. A full exam-style question, answered the way you would write it
+**Question.** A machine should fill bottles with 500 mL. A sample of $n=25$ bottles has mean $\bar x=503$ mL and SD $s=5$ mL.
+(a) State $H_0$ and $H_1$ with reasoning. (b) Compute the test statistic. (c) The p-value is $0.006$: define it and interpret it. (d) Decide at $\alpha=0.05$ and write the conclusion. (e) What would a Type I and a Type II error mean here? (f) Give two ways to increase power.
+
+**(a)** $H_0:\mu=500$ — the machine is correctly centred (the reference condition we test against). $H_1:\mu\neq500$ — it is off-centre in either direction; two-sided because over- and under-filling both matter and no direction was fixed in advance.
+
+**(b)** $\text{SE}=\dfrac{s}{\sqrt n}=\dfrac{5}{\sqrt{25}}=1$, so $T=\dfrac{503-500}{1}=3$: the sample mean is 3 standard errors above 500.
+
+**(c)** “A p-value is the probability, calculated under the null hypothesis and the specified statistical model, of obtaining a test statistic at least as incompatible with the null hypothesis as the value actually observed.” Here: **if** the machine were truly centred at 500 mL, a sample mean at least this far from 500 would occur only about 0.6% of the time. It is **not** a 0.6% chance that $H_0$ is true.
+
+**(d)** $p=0.006\le0.05$ → **reject $H_0$**. Conclusion: there is statistically significant evidence at the 5% level that the mean fill differs from 500 mL (the sample suggests over-filling by about 3 mL).
+
+**(e)** **Type I:** concluding the machine is off-centre when it is actually fine → unnecessary shutdown and recalibration. **Type II:** missing a real drift → wrongly filled bottles keep shipping.
+
+**(f)** A larger sample, less variable (more precise) measurements, a larger true effect, or a less strict $\alpha$ — each raises power $=1-\beta$.
+:::
+
+| what the syllabus lists (§7) | how it is asked | answered in |
+|---|---|---|
+| formulate $H_0$/$H_1$ with reasoning | "State the hypotheses for this scenario" | H-0 (a), the table below, H-3 |
+| define and interpret the p-value | "What does $p=0.03$ mean?" / true–false | H-0 (c), H-5 |
+| reject or fail to reject; conclusion | "Decide at $\alpha=0.05$ and conclude" | H-0 (d), H-1 |
+| Type I / Type II | "Which error is this, and what does it cost?" | H-0 (e), H-2 |
+| Type I from a confusion matrix | "Estimate the Type I error rate" | §9 |
+| power | "What increases power?" / $\beta\to$ power | H-0 (f), H-4 |
+
+**Definitions to write word for word (notes, §3.8):**
+- “A Type I error occurs when the null hypothesis is rejected even though it is true.” $\alpha=P(\text{reject }H_0\mid H_0\text{ true})$.
+- “A Type II error occurs when the null hypothesis is not rejected even though the relevant alternative is true.” $\beta=P(\text{do not reject }H_0\mid H_1\text{ true})$.
+- “Power is the probability that a specified effect will be detected by the statistical test under the assumed conditions.” Power $=1-\beta$.
+- A non-significant result “should be interpreted as insufficient evidence to reject” $H_0$, not as proof that $H_0$ is true.
+
 **Template:** "$H_0$: [no effect / no difference / parameter equals reference]; $H_1$: [difference, or a stated direction]." Reasoning: $H_0$ is the **reference condition** we test against; the direction goes in $H_1$ only if fixed in advance.
 
 | scenario | $H_0$ | $H_1$ |
