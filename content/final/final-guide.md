@@ -35,7 +35,7 @@
 | 8 | FDR with 10 hypotheses; Bonferroni | only the basic FDR rule | [Final numericals §10](final-numericals.html#10-multiple-testing-bonferroni-and-fdr) |
 | 9 | pair plots, boxplots, other plots; which plots for a scenario; hypotheses from summaries (**Quiz 3 content**) | — | [Real Quiz 3](quiz3-solved.html) · [Quiz 3 guide](quiz3-guide.html) · [Quick mocks](quiz3-quick-mocks.html) |
 | 10 | read code; order of operations; data-engineering mistakes; train/validation/test and temporal splits | — | [Code questions](final-code.html) |
-| 11 | sampling methods (§3.6), bias and variance (§3.6), sources of uncertainty (§3.6), types of bias (§3.2.5) | — | [Notes C §3.6](m3c-notes.html#3-6-statistical-foundations) · [Notes A §3.2.5](m3a-notes.html#3-2-5-identifying-bias) |
+| 11 | sampling methods (§3.6), bias and variance (§3.6), sources of uncertainty (§3.6), types of bias (§3.2.5) | — | [Notes C §3.6](m3c-notes.html#3-6-statistical-foundations) · [Notes A §3.2.5](m3a-notes.html#3-2-5-identifying-bias) · [Final numericals §12](final-numericals.html#12-sampling-methods-and-types-of-bias-no-calculation-but-on-the-syllabus) |
 
 ## 2. What to memorise (no formulas given)
 

@@ -996,3 +996,92 @@ $s=2.5$: $As+B=-2.7$, $P=1/(1+e^{-2.7})=0.937$. $s=0$: $0.3$, $P=1/(1+1.350)=0.4
 Sorted: 9, 9, 10, 11, 11, 12, 13, 14, 15, 18. 5th percentile: position $1+9(0.05)=1.45$ → $9+0.45(9-9)=9$. 95th percentile: position $1+9(0.95)=9.55$ → $15+0.55(18-15)=16.65$. **90% CI: [9, 16.65].**
 :::
 :::
+
+## 12. Sampling methods and types of bias (no calculation, but on the syllabus)
+
+Syllabus §11: sampling methods, bias and variance, sources of uncertainty (§3.6); types of bias (§3.2.5). Expect short scenario questions: **name it, say what goes wrong, give the consequence, suggest a fix.**
+
+### 12.1 Sampling methods (§3.6.3)
+
+| method | what it means | typical risk | notes example |
+|---|---|---|---|
+| **Simple random** | every eligible unit has an equal chance of selection | needs a complete list of the population | Ex. 115 (500 of 10,000 students) |
+| **Stratified** | the population is split into meaningful groups (strata) and sampled within each | strata must be well defined | Ex. 116 (regions) |
+| **Cluster** | whole natural groups are sampled (e.g. hospitals) | units in a cluster are alike → effective $n$ smaller | Ex. 117 (hospitals) |
+| **Convenience** | selected because they are easy to reach | not representative | Ex. 118 (shoppers at one mall) |
+| **Voluntary-response** | people decide themselves whether to take part | self-selection bias | Ex. 119 (online transport survey) |
+| **Case-control** | selected partly by outcome status | sample prevalence ≠ real prevalence | Ex. 120 (rare disease) |
+
+### 12.2 The six types of bias (§3.2.5)
+
+> **Notes wording** — “Bias does not necessarily mean that an analyst has made an error; in many cases, it arises from the way data were collected, measured, selected, labeled, or inherited from an existing system.”
+
+| bias | notes definition | notes example | the clue in a question |
+|---|---|---|---|
+| **Sampling** | “The observed sample differs systematically from the target population.” | Ex. 72: physical activity of all adults estimated from gym members → overestimated | who is **in the sample** ≠ who you want to describe (online, volunteers, workshop attendees) |
+| **Measurement** | “A variable is measured differently across groups, locations, devices, or time periods.” | Ex. 73: Hospital B's older device reads blood pressure high | different instruments, tests, scales or reporting methods; a device changed over time |
+| **Label** | “The recorded outcome does not perfectly represent the underlying construct of interest.” | Ex. 74: a transferred student recorded as a "dropout" | the target is a **proxy**: diagnosis for disease, past default for creditworthiness, complaint for dissatisfaction |
+| **Survivorship** | “The dataset contains only units that have survived or remained observable through a particular process.” | Ex. 75: only companies operating 10+ years; failed ones are missing | "currently existing", "graduates only", "funds still open", "completed follow-up" |
+| **Selection** | “Inclusion in the dataset depends on characteristics related to the variables or outcomes being studied.” | Ex. 76: smoking vs heart disease using only hospital patients | the rule for getting in is linked to the outcome → a **relationship** is distorted |
+| **Historical** | “The data accurately reflect an existing historical system or social process that itself contains inequalities or systematic differences.” | Ex. 77: a hiring model trained on 20 years of unequal promotions | data are **correct** but the past was unfair (hiring, lending, policing) |
+
+:::exam Pairs that are easy to mix up
+- **Sampling vs selection:** sampling bias → the sample is unrepresentative, so **averages** are off. Selection bias → inclusion depends on the studied variables, so **associations** are distorted.
+- **Survivorship vs sampling:** survivorship is the special case where the missing units are the ones that **failed or disappeared**.
+- **Label vs measurement:** label bias is about the **outcome** being a poor proxy; measurement bias is about **how a variable is measured** differing across groups or time.
+- **Historical vs label:** historical → the records are accurate but reflect unfair history; label → the label itself does not capture what you want.
+:::
+
+**How to write the answer:** (1) name the bias; (2) what goes wrong — who is missing, or what is measured or labelled wrongly; (3) the consequence — overestimate, underestimate or a distorted relationship; (4) a fix — random or stratified sampling, calibrate instruments, better labels, include the failures, audit by subgroup.
+
+**Name the bias (answers hidden)**
+
+:::question B1. A fitness app's users exercise 5 days a week on average, and this is reported as the national average.
+:::solution Answer
+**Sampling bias** — app users are more active than the general population, so activity is overestimated. Fix: a random sample of the population.
+:::
+:::
+
+:::question B2. Two schools' maths scores are compared, but one school used a much harder exam.
+:::solution Answer
+**Measurement bias** — the instrument differs between the groups, so the difference partly reflects the test, not ability. Fix: a common standardised test.
+:::
+:::
+
+:::question B3. A fraud model uses "flagged by investigators" as its label; many transactions were never checked.
+:::solution Answer
+**Label bias** — the label is a proxy for real fraud; unchecked fraud is labelled legitimate. Fix: audit a random sample to estimate missed fraud; better labels.
+:::
+:::
+
+:::question B4. The average return of mutual funds that exist today is used to judge how funds perform in general.
+:::solution Answer
+**Survivorship bias** — poorly performing funds closed or merged and are missing, so returns look artificially high. Fix: include closed funds.
+:::
+:::
+
+:::question B5. A loan model learns that one neighbourhood is "risky" because it was denied credit for decades.
+:::solution Answer
+**Historical bias** — the records are accurate but reflect past unequal access to credit. Fix: audit outcomes by group; question whether the historical pattern is appropriate for the decision.
+:::
+:::
+
+:::question B6. Whether exercise lowers injury risk is studied using only patients at a sports-injury clinic.
+:::solution Answer
+**Selection bias** — being in the clinic depends on injury (the outcome), so the exercise–injury association is distorted. Fix: sample from the general population.
+:::
+:::
+
+### 12.3 Bias, variance and MSE of an estimator (§3.6.6)
+
+$$\text{Bias}(\hat\theta)=E[\hat\theta]-\theta,\qquad \text{Var}(\hat\theta)=E\big[(\hat\theta-E[\hat\theta])^2\big],\qquad \text{MSE}=E\big[(\hat\theta-\theta)^2\big]=\text{Bias}^2+\text{Var}$$
+
+> **Notes wording** — “Bias describes systematic deviation from the target, whereas variance describes how much the estimator would fluctuate across repeated samples” (§3.6.6)
+
+- Bias is the **average estimate over many samples** minus the truth — not $x_i-\bar x$ (that is a deviation, used for variance) and not $\bar x-\mu$ for one sample (that is one sample's error).
+- !!A larger sample reduces variance, not bias.!! The notes' Ex. 121: about 2.3 million biased records did no better than about 400 random people.
+- **Numerical:** A has bias 0, variance 9 → MSE 9. B has bias 2, variance 1 → MSE $4+1=5$. ==A biased estimator can have the lower MSE.==
+
+### 12.4 Sources of uncertainty (§3.6.7)
+
+Sampling variability is only one source. Others **a standard error does not capture**: measurement error, missing data, label uncertainty, parameter estimation, model specification, feature selection, hyperparameter selection, distribution shift, analyst decisions, unknown causal structure.
